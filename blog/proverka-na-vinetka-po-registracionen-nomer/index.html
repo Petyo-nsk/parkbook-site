@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Проверка на винетка по регистрационен номер — цени 2026 и какво става без винетка</title>
-<meta name="description" content="Как да провериш валидността на е-винетката по номера на колата в БГ ТОЛ, актуалните цени от 1 август 2026 г. и колко струва да караш без винетка.">
+<title>Проверка на винетка по регистрационен номер — видове винетки и какво става без винетка</title>
+<meta name="description" content="Как да провериш валидността на е-винетката по номера на колата в официалната система, какви винетки има и какво става, ако караш без винетка.">
 <meta name="theme-color" content="#111316">
 <meta property="og:title" content="Проверка на винетка по регистрационен номер">
-<meta property="og:description" content="Как да провериш валидността на е-винетката по номера на колата в БГ ТОЛ, актуалните цени от 1 август 2026 г. и колко струва да караш без винетка.">
+<meta property="og:description" content="Как да провериш валидността на е-винетката по номера на колата в официалната система, какви винетки има и какво става, ако караш без винетка.">
 <meta property="og:image" content="https://parkbook.bg/img/share.png">
 <meta property="og:url" content="https://parkbook.bg/blog/proverka-na-vinetka-po-registracionen-nomer/">
 <meta property="og:type" content="article">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../img/mark.svg">
 <link rel="apple-touch-icon" href="../../img/mark-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Проверка на винетка по регистрационен номер","datePublished":"2026-11-10","dateModified":"2026-11-10","inLanguage":"bg","author":{"@type":"Organization","name":"PARKBOOK"},"publisher":{"@type":"Organization","name":"Паркбоок ЕООД","url":"https://parkbook.bg"},"mainEntityOfPage":"https://parkbook.bg/blog/proverka-na-vinetka-po-registracionen-nomer/","description":"Как да провериш валидността на е-винетката по номера на колата в БГ ТОЛ, актуалните цени от 1 август 2026 г. и колко струва да караш без винетка."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Проверка на винетка по регистрационен номер","datePublished":"2026-11-10","dateModified":"2026-11-28","inLanguage":"bg","author":{"@type":"Organization","name":"PARKBOOK"},"publisher":{"@type":"Organization","name":"Паркбоок ЕООД","url":"https://parkbook.bg"},"mainEntityOfPage":"https://parkbook.bg/blog/proverka-na-vinetka-po-registracionen-nomer/","description":"Как да провериш валидността на е-винетката по номера на колата в официалната система, какви винетки има и какво става, ако караш без винетка."}</script>
 <style>
 :root{ --bg:#111316; --panel:#191c21; --panel2:#20242a; --line:#2a2e35; --ink:#edeef0; --muted:#8b93a1; --accent:#C6F432; --amber:#e8a33d; --red:#ef6b5b; }
 *{box-sizing:border-box;}
@@ -58,7 +58,15 @@ th{color:var(--muted); font-weight:600; font-size:.85rem; text-transform:upperca
 .small{color:var(--muted); font-size:.85rem; margin-top:30px;}
 footer{border-top:1px solid var(--line); padding:26px 0; color:var(--muted); font-size:.85rem;}
 footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
-@media (max-width:600px){ .cta{grid-template-columns:1fr;} nav{gap:14px;} nav a{font-size:.85rem;} }
+.mnav{display:none;}
+.more{margin-top:34px;}
+.more h2{margin-top:0;}
+@media (max-width:600px){ .cta{grid-template-columns:1fr;} nav{gap:14px;} nav a{font-size:.85rem;}
+  /* Навигация за телефон: редът под логото */
+  .bar nav{display:none;} .mnav{display:block; border-top:1px solid var(--line);}
+  .mnav .wrap{display:flex; justify-content:space-between; align-items:center; gap:12px; height:40px;}
+  .mnav a{color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; white-space:nowrap;}
+  .mnav a.on, .mnav a:hover{color:var(--ink);} }
 </style>
 <style>
 /* Анимирано лого (21.11.2026): „чертане“ в хедъра веднъж на сесия, „паркиране“ във футъра при скрол до края. Прозрачен WebM ~55 KB; Safari/iPhone виждат статичното лого. */
@@ -83,38 +91,45 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
       <img src="../../img/logo.png" width="1120" height="260" alt="parkbook" id="brandImg">
     </a>
     <nav>
-      <a href="../../#app">Приложението</a>
-      <a href="../../blog/" class="on">Полезно</a>
-      <a href="../../#contact">Контакт</a>
+      <a href="../../app/">Приложението</a>
+      <a href="../../blog/" class="on">Блог</a>
+      <a href="../../partneri/">За партньори</a>
     </nav>
   </div>
+  <nav class="mnav" aria-label="Меню">
+    <div class="wrap">
+      <a href="../../app/">Приложението</a>
+      <a href="../../blog/" class="on">Блог</a>
+      <a href="../../partneri/">За партньори</a>
+    </div>
+  </nav>
 </header>
 <main>
   <div class="wrap">
     <p class="eyebrow">Винетка</p>
     <h1>Проверка на винетка по регистрационен номер</h1>
-    <p class="meta">PARKBOOK · обновено на 10.11.2026 · сумите са в евро по курс 1,95583 лв./€</p>
+    <p class="meta">PARKBOOK · обновено на 28.11.2026</p>
     
 <p>Електронната винетка няма стикер, затова единственият начин да знаеш дали е валидна е да провериш. Добрата новина: проверката е безплатна, официална и отнема 10 секунди.</p>
 
 <h2>Къде се проверява</h2>
-<p>На сайта на БГ ТОЛ (Агенция „Пътна инфраструктура“): <a href="https://check.bgtoll.bg/" rel="noopener">check.bgtoll.bg</a>. Избираш държава „BG“, въвеждаш регистрационния номер <b>на латиница</b> (например CA1234BX, без интервали) и виждаш вида на винетката и точната дата и час, до които важи. Проверката работи за всяка кола, не само за твоята.</p>
+<p>В официалната система за е-винетки, в частта за проверка на винетка. Избираш държава „BG“, въвеждаш регистрационния номер <b>на латиница</b> (например CA1234BX, без интервали) и виждаш вида на винетката и точната дата и час, до които важи. Проверката работи за всяка кола, не само за твоята.</p>
 <div class="note">Ако си въвел номера с кирилица, системата няма да намери нищо. Буквите на българските номера са само тези, които съвпадат с латинските (A, B, E, K, M, H, O, P, C, T, Y, X).</div>
 
-<h2>Цени на е-винетките за леки автомобили (от 1 август 2026 г.)</h2>
+<h2>Видове е-винетки за леки автомобили</h2>
 <table>
-<tr><th>Вид</th><th>Валидност</th><th>Цена</th></tr>
-<tr><td>Еднодневна</td><td>избран календарен ден</td><td>5,30 €</td></tr>
-<tr><td>Уикенд</td><td>петък 12:00 – неделя 23:59</td><td>6,60 €</td></tr>
-<tr><td>Седмична</td><td>7 дни</td><td>10,00 €</td></tr>
-<tr><td>Месечна</td><td>1 месец</td><td>19,90 €</td></tr>
-<tr><td>Тримесечна</td><td>3 месеца</td><td>35,90 €</td></tr>
-<tr><td>Годишна</td><td>1 година от избраната дата</td><td>64,50 €</td></tr>
+<tr><th>Вид</th><th>Валидност</th></tr>
+<tr><td>Еднодневна</td><td>избран календарен ден</td></tr>
+<tr><td>Уикенд</td><td>петък 12:00 – неделя 23:59</td></tr>
+<tr><td>Седмична</td><td>7 дни</td></tr>
+<tr><td>Месечна</td><td>1 месец</td></tr>
+<tr><td>Тримесечна</td><td>3 месеца</td></tr>
+<tr><td>Годишна</td><td>1 година от избраната дата</td></tr>
 </table>
-<p>Годишната не е „до 31 декември“ — важи 12 месеца от датата, която избереш при покупката. Може да се купи до 30 дни предварително.</p>
+<p>Годишната не е „до 31 декември“ — важи 12 месеца от датата, която избереш при покупката. Може да се купи до 30 дни предварително. Актуалните цени виж в официалната система за е-винетки преди покупката.</p>
 
 <h2>Какво става без винетка</h2>
-<p>Камерите и мобилните екипи на БГ ТОЛ проверяват номера автоматично. При липса на валидна винетка получаваш електронен фиш и можеш да платиш <b>компенсаторна такса от 46,50 €</b> в 14-дневен срок — с нея случаят се приключва. Ако не я платиш в срок, следва глоба, която е няколко пъти по-висока.</p>
+<p>Камерите и мобилните екипи на системата за е-винетки проверяват номера автоматично. При липса на валидна винетка получаваш електронен фиш и можеш да платиш <b>компенсаторна такса</b> в 14-дневен срок — с нея случаят се приключва. Ако не я платиш в срок, следва глоба по Закона за пътищата, която е няколко пъти по-висока.</p>
 
 <h2>Чести грешки</h2>
 <ul>
@@ -122,16 +137,24 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
   <li>Годишна винетка, за която помниш само месеца — изтича на точна дата; при проверката я виждаш.</li>
   <li>Нова кола или нов номер след смяна на собственик — старата винетка остава на стария номер.</li>
 </ul>
-<p>В „Моят автомобил“ въвеждаш номера веднъж, приложението само проверява в БГ ТОЛ и записва точната дата на изтичане, а после ти напомня преди края.</p>
+<p>В „Моят автомобил“ въвеждаш номера веднъж, приложението само проверява в официалната система за е-винетки и записва точната дата на изтичане, а после ти напомня преди края.</p>
 
     <div class="cta">
       <div>
         <h3>Нека приложението да помни вместо теб</h3>
         <p>„Моят автомобил“ пази сроковете на гражданската, винетката, прегледа и каското и напомня 30, 15, 7 и 1 ден преди да изтекат. Без регистрация.</p>
       </div>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" rel="noopener">Изтегли от Google Play</a>
+      <a class="btn" href="https://parkbook.bg/app/">Изтегли приложението</a>
     </div>
-    <p class="small">Информацията е обща и не е правен съвет. Размерите на глобите и таксите са по действащите към датата на статията закони и наредби и могат да се променят — проверявайте в официалните източници.</p>
+    <div class="more">
+<h2>Прочети още</h2>
+<div class="list">
+<a class="card" href="../globi-bez-go-vinetka-pregled-2026/"><h3>Без гражданска, винетка или преглед: какво рискуваш</h3><p>Глоби, такси, спиране от движение и рискове при щета — какво следва при всеки пропуснат срок.</p></a>
+<a class="card" href="../koga-iztica-grazhdanskata-otgovornost/"><h3>Кога изтича гражданската отговорност и как да проверя</h3><p>Как се смята срокът на „Гражданска отговорност“, как да провериш дали имаш валидна полица и какво става, ако изтече.</p></a>
+<a class="card" href="../smyana-na-sobstvenik-na-avtomobil-dokumenti/"><h3>Смяна на собственик: документи, срокове, застраховки и данък</h3><p>Какво носиш при нотариуса, срокът за КАТ и какво става с гражданската, каското и данъка.</p></a>
+</div>
+</div>
+    <p class="small">Информацията е обща и не е правен съвет. Законите и наредбите се променят — точните срокове, глоби и такси проверявайте в официалните източници.</p>
   </div>
 </main>
 <footer>

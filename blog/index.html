@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Полезно за шофьора — срокове, проверки и глоби · PARKBOOK</title>
-<meta name="description" content="Кога изтича гражданската, как се проверява винетка по номер, кога е техническият преглед и колко са глобите през 2026 г.">
+<title>Блог „Полезно за шофьора“ — срокове, проверки и глоби · PARKBOOK</title>
+<meta name="description" content="Кога изтича гражданската, как се проверява винетка по номер, кога е техническият преглед и какво рискуваш без тях през 2026 г.">
 <meta name="theme-color" content="#111316">
 <meta property="og:title" content="Полезно за шофьора">
-<meta property="og:description" content="Кога изтича гражданската, как се проверява винетка по номер, кога е техническият преглед и колко са глобите през 2026 г.">
+<meta property="og:description" content="Кога изтича гражданската, как се проверява винетка по номер, кога е техническият преглед и какво рискуваш без тях през 2026 г.">
 <meta property="og:image" content="https://parkbook.bg/img/share.png">
 <meta property="og:url" content="https://parkbook.bg/blog/">
 <meta property="og:type" content="website">
@@ -58,7 +58,15 @@ th{color:var(--muted); font-weight:600; font-size:.85rem; text-transform:upperca
 .small{color:var(--muted); font-size:.85rem; margin-top:30px;}
 footer{border-top:1px solid var(--line); padding:26px 0; color:var(--muted); font-size:.85rem;}
 footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
-@media (max-width:600px){ .cta{grid-template-columns:1fr;} nav{gap:14px;} nav a{font-size:.85rem;} }
+.mnav{display:none;}
+.more{margin-top:34px;}
+.more h2{margin-top:0;}
+@media (max-width:600px){ .cta{grid-template-columns:1fr;} nav{gap:14px;} nav a{font-size:.85rem;}
+  /* Навигация за телефон: редът под логото */
+  .bar nav{display:none;} .mnav{display:block; border-top:1px solid var(--line);}
+  .mnav .wrap{display:flex; justify-content:space-between; align-items:center; gap:12px; height:40px;}
+  .mnav a{color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; white-space:nowrap;}
+  .mnav a.on, .mnav a:hover{color:var(--ink);} }
 </style>
 <style>
 /* Анимирано лого (21.11.2026): „чертане“ в хедъра веднъж на сесия, „паркиране“ във футъра при скрол до края. Прозрачен WebM ~55 KB; Safari/iPhone виждат статичното лого. */
@@ -83,11 +91,18 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
       <img src="../img/logo.png" width="1120" height="260" alt="parkbook" id="brandImg">
     </a>
     <nav>
-      <a href="../#app">Приложението</a>
-      <a href="../blog/" class="on">Полезно</a>
-      <a href="../#contact">Контакт</a>
+      <a href="../app/">Приложението</a>
+      <a href="../blog/" class="on">Блог</a>
+      <a href="../partneri/">За партньори</a>
     </nav>
   </div>
+  <nav class="mnav" aria-label="Меню">
+    <div class="wrap">
+      <a href="../app/">Приложението</a>
+      <a href="../blog/" class="on">Блог</a>
+      <a href="../partneri/">За партньори</a>
+    </div>
+  </nav>
 </header>
 <main>
   <div class="wrap">
@@ -98,11 +113,11 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
 <p class="meta">Кратки, точни отговори на въпросите, които всеки шофьор си задава веднъж в годината. Обновяваме ги при промяна на закона или цените.</p>
 <div class="list">
 <a class="card" href="koga-iztica-grazhdanskata-otgovornost/"><h3>Кога изтича гражданската отговорност и как да проверя</h3><p>Как се смята срокът на „Гражданска отговорност“, как да провериш дали имаш валидна полица в Гаранционния фонд и какво става, ако изтече.</p></a>
-<a class="card" href="proverka-na-vinetka-po-registracionen-nomer/"><h3>Проверка на винетка по регистрационен номер</h3><p>Как да провериш валидността на е-винетката по номера на колата в БГ ТОЛ, актуалните цени от 1 август 2026 г. и колко струва да караш без винетка.</p></a>
-<a class="card" href="globi-bez-go-vinetka-pregled-2026/"><h3>Колко е глобата без гражданска, винетка и преглед през 2026 г.</h3><p>Актуалните санкции за кола без „Гражданска отговорност“, без валидна винетка и без годишен технически преглед — в евро и лева, с източниците.</p></a>
-<a class="card" href="godishen-tehnicheski-pregled-srokove/"><h3>Годишен технически преглед: срокове и какво да носиш</h3><p>На колко години се прави първият преглед на нова кола, колко често след това, какво носиш в пункта и каква е глобата без преглед.</p></a>
+<a class="card" href="proverka-na-vinetka-po-registracionen-nomer/"><h3>Проверка на винетка по регистрационен номер</h3><p>Как да провериш валидността на е-винетката по номера на колата в официалната система, какви винетки има и какво става, ако караш без винетка.</p></a>
+<a class="card" href="globi-bez-go-vinetka-pregled-2026/"><h3>Без гражданска, винетка или преглед: какво рискуваш през 2026 г.</h3><p>Какво следва за кола без „Гражданска отговорност“, без валидна винетка или без годишен технически преглед — глоби, такси, спиране от движение и рискове при щета.</p></a>
+<a class="card" href="godishen-tehnicheski-pregled-srokove/"><h3>Годишен технически преглед: срокове и какво да носиш</h3><p>На колко години се прави първият преглед на нова кола, колко често след това, какво носиш в пункта и какво следва без преглед.</p></a>
 <a class="card" href="danak-mps-srokove-i-otstapka/"><h3>Данък МПС: срокове, 5 % отстъпка и къде се плаща</h3><p>До кога се плаща данъкът за колата, как се взима 5 % отстъпка, от какво зависи сумата, къде се плаща и защо неплатеният данък спира техническия преглед.</p></a>
-<a class="card" href="zimni-gumi-koga-po-zakon/"><h3>Зимни гуми: кога са задължителни и каква е глобата</h3><p>От 15 ноември до 1 март гумите трябва да са зимни или с грайфер поне 4 мм. Кой е задължен, какво се проверява, глобата и кога е най-изгодно да ги смениш.</p></a>
+<a class="card" href="zimni-gumi-koga-po-zakon/"><h3>Зимни гуми: кога са задължителни и какво рискуваш</h3><p>От 15 ноември до 1 март гумите трябва да са зимни или с грайфер поне 4 мм. Кой е задължен, какво се проверява, какво рискуваш и кога е най-изгодно да ги смениш.</p></a>
 <a class="card" href="kasko-ili-grazhdanska-otgovornost-razlikata/"><h3>Каско или гражданска отговорност: каква е разликата</h3><p>Какво покрива задължителната „Гражданска отговорност“ и какво — доброволното „Каско“: кой плаща при катастрофа, кражба, градушка; кога каското си струва.</p></a>
 <a class="card" href="smyana-na-sobstvenik-na-avtomobil-dokumenti/"><h3>Смяна на собственик: документи, срокове, застраховки и данък</h3><p>Какво носиш при нотариуса, в какъв срок новият собственик трябва да регистрира колата в КАТ, кой плаща данъка и какво се случва с гражданската отговорност и каското.</p></a>
 </div>
@@ -111,9 +126,9 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
         <h3>Нека приложението да помни вместо теб</h3>
         <p>„Моят автомобил“ пази сроковете на гражданската, винетката, прегледа и каското и напомня 30, 15, 7 и 1 ден преди да изтекат. Без регистрация.</p>
       </div>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" rel="noopener">Изтегли от Google Play</a>
+      <a class="btn" href="https://parkbook.bg/app/">Изтегли приложението</a>
     </div>
-    <p class="small">Информацията е обща и не е правен съвет. Размерите на глобите и таксите са по действащите към датата на статията закони и наредби и могат да се променят — проверявайте в официалните източници.</p>
+    <p class="small">Информацията е обща и не е правен съвет. Законите и наредбите се променят — точните срокове, глоби и такси проверявайте в официалните източници.</p>
   </div>
 </main>
 <footer>

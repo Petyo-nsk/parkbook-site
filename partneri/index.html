@@ -82,6 +82,8 @@ h1, h2, p{overflow-wrap:anywhere;}
 .done{display:none; background:var(--panel); border:1px solid var(--accent); border-radius:20px; padding:28px 24px; max-width:760px;}
 .done h3{margin:0 0 6px; font-size:1.3rem;}
 .note{color:var(--muted); font-size:.85rem; margin:10px 0 0; max-width:760px;}
+/* Навигация за телефон: ред под логото (менюто горе се крие под 820 px) */
+.mnav{display:none;}
 footer{padding:28px 0 44px; color:var(--muted); font-size:.86rem;}
 footer .wrap{display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:space-between;}
 footer a{color:var(--muted);}
@@ -90,7 +92,12 @@ footer a{color:var(--muted);}
   .car{width:150px; order:-1;}
   .grid{grid-template-columns:1fr 1fr;}
   .steps{grid-template-columns:1fr 1fr;}
-  nav{display:none;}
+  nav{display:none;} .lang{margin-left:auto;}
+  .mnav{display:block; border-top:1px solid var(--line);}
+  .mnav .wrap{display:flex; justify-content:space-between; align-items:center; gap:12px; height:40px;}
+  .mnav a{color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; white-space:nowrap;}
+  .mnav a.on, .mnav a:hover{color:var(--ink);}
+  html{scroll-padding-top:104px;}
 }
 @media (max-width:520px){
   .grid, .steps, form{grid-template-columns:1fr;}
@@ -127,6 +134,13 @@ footer a{color:var(--muted);}
     </nav>
     <div class="lang"><button type="button" data-l="bg" aria-pressed="true">BG</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
   </div>
+  <nav class="mnav" aria-label="Меню / Menu">
+    <div class="wrap">
+      <a href="../app/"><span lang="bg">Приложението</span><span lang="en">The app</span></a>
+      <a href="../blog/"><span lang="bg">Блог</span><span lang="en">Blog</span></a>
+      <a href="../partneri/" class="on"><span lang="bg">За партньори</span><span lang="en">For partners</span></a>
+    </div>
+  </nav>
 </header>
 
 <main>
@@ -165,8 +179,8 @@ footer a{color:var(--muted);}
     <div class="grid">
       <div class="card"><div class="ico">🚗</div><h3 lang="bg">В точния момент</h3><h3 lang="en">At the right moment</h3><p lang="bg">Приложението ви показва на шофьорите от вашия град в точния момент — когато наближава срок или им трябва услуга.</p><p lang="en">The app shows you to drivers in your city at the right moment — when a deadline is near or they need a service.</p></div>
       <div class="card"><div class="ico">🎟️</div><h3 lang="bg">Код за всяка поръчка</h3><h3 lang="en">A code for every order</h3><p lang="bg">Клиентът получава код MA-XXXXX и ви се обажда, пише във Viber, WhatsApp или по имейл. Срещу кода му давате отстъпката.</p><p lang="en">The customer gets an MA-XXXXX code and calls you or writes on Viber, WhatsApp or email. You give the discount for the code.</p></div>
-      <div class="card"><div class="ico">📱</div><h3 lang="bg">Личен портал</h3><h3 lang="en">Your own portal</h3><p lang="bg">Виждате всички кодове и с едно докосване отбелязвате „Изпълнена“ или „Не дойде“. Отчетът за месеца се смята сам.</p><p lang="en">See all codes and mark “Done” or “No-show” with one tap. The monthly report is calculated automatically.</p></div>
-      <div class="card"><div class="ico">🎁</div><h3 lang="bg">Подарък за вашите клиенти</h3><h3 lang="en">A gift for your customers</h3><p lang="bg">Ваш промо код: клиентите ви получават 1 година Премиум безплатно.</p><p lang="en">Your promo code gives your customers 1 year of Premium free.</p></div>
+      <div class="card"><div class="ico">📱</div><h3 lang="bg">Личен портал</h3><h3 lang="en">Your own portal</h3><p lang="bg">Виждате всички кодове и с едно докосване отбелязвате „Изпълнена“ или „Не дойде“. Отчетът на тримесечие се смята сам.</p><p lang="en">See all codes and mark “Done” or “No-show” with one tap. The quarterly report is calculated automatically.</p></div>
+      <div class="card"><div class="ico">🎁</div><h3 lang="bg">Подарък за вашите клиенти</h3><h3 lang="en">A gift for your customers</h3><p lang="bg">Получавате ваш промо код за Премиум, който давате на клиентите си: 12 месеца за първите 10 партньора, 6 месеца след тях.</p><p lang="en">You get your own Premium promo code to give to your customers: 12 months for the first 10 partners, 6 months after that.</p></div>
       <div class="card"><div class="ico">🤝</div><h3 lang="bg">Без риск</h3><h3 lang="en">No risk</h3><p lang="bg">0 € предварително, без абонамент. Прекратявате с 30 дни предизвестие, по имейл.</p><p lang="en">€0 upfront, no subscription. Cancel with 30 days' notice by email.</p></div>
     </div>
   </div>
@@ -181,7 +195,7 @@ footer a{color:var(--muted);}
       <div class="card"><h3 lang="bg">Изпращате заявка</h3><h3 lang="en">You apply</h3><p lang="bg">Попълвате формата отдолу — обаждаме ви се до 2 работни дни.</p><p lang="en">Fill in the form below — we call you within 2 working days.</p></div>
       <div class="card"><h3 lang="bg">Договаряме условията</h3><h3 lang="en">We agree the terms</h3><p lang="bg">Отстъпка за клиента (обикновено 5%) и фиксирана сума за нас на изпълнена поръчка.</p><p lang="en">A discount for the customer (usually 5%) and a fixed fee for us per completed order.</p></div>
       <div class="card"><h3 lang="bg">Появявате се в приложението</h3><h3 lang="en">You appear in the app</h3><p lang="bg">За вашия град и услуга — без нова версия, още същия ден.</p><p lang="en">For your city and service — the same day, no app update needed.</p></div>
-      <div class="card"><h3 lang="bg">Плащате за изпълненото</h3><h3 lang="en">Pay for completed orders</h3><p lang="bg">На 6-о число идва отчетът по имейл, плащане по банков път до 15-о.</p><p lang="en">The report arrives by email on the 6th; bank transfer by the 15th.</p></div>
+      <div class="card"><h3 lang="bg">Плащате за изпълненото</h3><h3 lang="en">Pay for completed orders</h3><p lang="bg">След всяко тримесечие на 6-о число идва отчетът по имейл, плащане по банков път до 15-о.</p><p lang="en">After each quarter the report arrives by email on the 6th; bank transfer by the 15th.</p></div>
     </div>
   </div>
 </section>
@@ -198,13 +212,13 @@ footer a{color:var(--muted);}
     <div class="terms" style="margin-top:22px;">
       <div class="card">
         <h3 lang="bg">💵 Клиентът плаща на място</h3><h3 lang="en">💵 Customer pays on site</h3>
-        <ul lang="bg"><li>Клиентът идва с код от приложението</li><li>Фиксирана сума за PARKBOOK на изпълнена поръчка</li><li>Отбелязване в портала, отчет всеки месец</li></ul>
-        <ul lang="en"><li>The customer comes with a code from the app</li><li>A fixed fee for PARKBOOK per completed order</li><li>Marked in the portal, monthly report</li></ul>
+        <ul lang="bg"><li>Клиентът идва с код от приложението</li><li>Фиксирана сума за PARKBOOK на изпълнена поръчка</li><li>Отбелязване в портала, отчет на тримесечие</li></ul>
+        <ul lang="en"><li>The customer comes with a code from the app</li><li>A fixed fee for PARKBOOK per completed order</li><li>Marked in the portal, quarterly report</li></ul>
       </div>
       <div class="card">
         <h3 lang="bg">🌐 Клиентът купува онлайн</h3><h3 lang="en">🌐 Customer buys online</h3>
-        <ul lang="bg"><li>Бутонът води към вашия сайт с проследяващ линк</li><li>Процент или сума на продажба / заявка</li><li>Автоматичен сигнал за продажба или месечен отчет</li></ul>
-        <ul lang="en"><li>The button opens your website with a tracking link</li><li>A percentage or fee per sale / lead</li><li>Automatic sale signal or monthly report</li></ul>
+        <ul lang="bg"><li>Бутонът води към вашия сайт с проследяващ линк</li><li>Процент или сума на продажба / заявка</li><li>Автоматичен сигнал за продажба или отчет на тримесечие</li></ul>
+        <ul lang="en"><li>The button opens your website with a tracking link</li><li>A percentage or fee per sale / lead</li><li>Automatic sale signal or quarterly report</li></ul>
       </div>
     </div>
   </div>
@@ -294,7 +308,8 @@ if(TURNSTILE_SITEKEY){
 }
 const LETTERS = /[A-Za-zА-Яа-яЀ-ӿ]/g;
 const badName = x=>{ const c = x.replace(/\s/g, '').toLowerCase(); return !x || x.length > 100 || (x.match(LETTERS) || []).length < 2 || new Set(c).size < 2 || /(.)\1{3,}/u.test(c); };
-const okPhone = x=>{ const s = x.replace(/[\s\-().\/]/g, ''); const m = s.match(/^0([2-9]\d{8})$/) || s.match(/^\+359([2-9]\d{8})$/); return !!m && new Set(m[1]).size >= 4; };
+// Мобилни и стационарни: след 0 или +359 идват 8 или 9 цифри, първата 2–9 (0888 123 456, 02 981 2345, 056 812 345)
+const okPhone = x=>{ const s = x.replace(/[\s\-().\/]/g, ''); const m = s.match(/^0([2-9]\d{7,8})$/) || s.match(/^\+359([2-9]\d{7,8})$/); return !!m && new Set(m[1]).size >= 4; };
 document.getElementById('f').addEventListener('submit', async e=>{
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
@@ -304,7 +319,7 @@ document.getElementById('f').addEventListener('submit', async e=>{
   if(!v('company') || !v('person') || !v('phone') || !v('email') || !v('city') || !v('service')) return err('Попълнете всички полета със звездичка.', 'Please fill in all fields marked with *.');
   if(badName(v('company'))) return err('Името на фирмата не изглежда истинско.', 'The company name does not look real.');
   if(badName(v('person'))) return err('Името на лицето за контакт не изглежда истинско.', 'The contact name does not look real.');
-  if(!okPhone(v('phone'))) return err('Телефонът трябва да е български номер: 0888 123 456 или +359 888 123 456.', 'Please enter a Bulgarian phone number: 0888 123 456 or +359 888 123 456.');
+  if(!okPhone(v('phone'))) return err('Телефонът трябва да е български номер, например 0888 123 456 или 02 981 2345.', 'Please enter a Bulgarian phone number, e.g. 0888 123 456 or 02 981 2345.');
   if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email'))) return err('Имейлът не изглежда верен (пример: ime@firma.bg).', 'The email looks wrong.');
   if((v('city').match(LETTERS) || []).length < 2) return err('Изберете или напишете град.', 'Please choose or type a city.');
   if(!document.getElementById('agree').checked) return err('Отбележете съгласието за връзка.', 'Please tick the consent box.');

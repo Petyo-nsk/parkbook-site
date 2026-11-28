@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="../../img/mark.svg">
 <link rel="apple-touch-icon" href="../../img/mark-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Кога изтича гражданската отговорност и как да проверя","datePublished":"2026-11-10","dateModified":"2026-11-10","inLanguage":"bg","author":{"@type":"Organization","name":"PARKBOOK"},"publisher":{"@type":"Organization","name":"Паркбоок ЕООД","url":"https://parkbook.bg"},"mainEntityOfPage":"https://parkbook.bg/blog/koga-iztica-grazhdanskata-otgovornost/","description":"Как се смята срокът на „Гражданска отговорност“, как да провериш дали имаш валидна полица в Гаранционния фонд и какво става, ако изтече."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Кога изтича гражданската отговорност и как да проверя","datePublished":"2026-11-10","dateModified":"2026-11-28","inLanguage":"bg","author":{"@type":"Organization","name":"PARKBOOK"},"publisher":{"@type":"Organization","name":"Паркбоок ЕООД","url":"https://parkbook.bg"},"mainEntityOfPage":"https://parkbook.bg/blog/koga-iztica-grazhdanskata-otgovornost/","description":"Как се смята срокът на „Гражданска отговорност“, как да провериш дали имаш валидна полица в Гаранционния фонд и какво става, ако изтече."}</script>
 <style>
 :root{ --bg:#111316; --panel:#191c21; --panel2:#20242a; --line:#2a2e35; --ink:#edeef0; --muted:#8b93a1; --accent:#C6F432; --amber:#e8a33d; --red:#ef6b5b; }
 *{box-sizing:border-box;}
@@ -58,7 +58,15 @@ th{color:var(--muted); font-weight:600; font-size:.85rem; text-transform:upperca
 .small{color:var(--muted); font-size:.85rem; margin-top:30px;}
 footer{border-top:1px solid var(--line); padding:26px 0; color:var(--muted); font-size:.85rem;}
 footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
-@media (max-width:600px){ .cta{grid-template-columns:1fr;} nav{gap:14px;} nav a{font-size:.85rem;} }
+.mnav{display:none;}
+.more{margin-top:34px;}
+.more h2{margin-top:0;}
+@media (max-width:600px){ .cta{grid-template-columns:1fr;} nav{gap:14px;} nav a{font-size:.85rem;}
+  /* Навигация за телефон: редът под логото */
+  .bar nav{display:none;} .mnav{display:block; border-top:1px solid var(--line);}
+  .mnav .wrap{display:flex; justify-content:space-between; align-items:center; gap:12px; height:40px;}
+  .mnav a{color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; white-space:nowrap;}
+  .mnav a.on, .mnav a:hover{color:var(--ink);} }
 </style>
 <style>
 /* Анимирано лого (21.11.2026): „чертане“ в хедъра веднъж на сесия, „паркиране“ във футъра при скрол до края. Прозрачен WebM ~55 KB; Safari/iPhone виждат статичното лого. */
@@ -83,17 +91,24 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
       <img src="../../img/logo.png" width="1120" height="260" alt="parkbook" id="brandImg">
     </a>
     <nav>
-      <a href="../../#app">Приложението</a>
-      <a href="../../blog/" class="on">Полезно</a>
-      <a href="../../#contact">Контакт</a>
+      <a href="../../app/">Приложението</a>
+      <a href="../../blog/" class="on">Блог</a>
+      <a href="../../partneri/">За партньори</a>
     </nav>
   </div>
+  <nav class="mnav" aria-label="Меню">
+    <div class="wrap">
+      <a href="../../app/">Приложението</a>
+      <a href="../../blog/" class="on">Блог</a>
+      <a href="../../partneri/">За партньори</a>
+    </div>
+  </nav>
 </header>
 <main>
   <div class="wrap">
     <p class="eyebrow">Гражданска отговорност</p>
     <h1>Кога изтича гражданската отговорност и как да проверя</h1>
-    <p class="meta">PARKBOOK · обновено на 10.11.2026 · сумите са в евро по курс 1,95583 лв./€</p>
+    <p class="meta">PARKBOOK · обновено на 28.11.2026</p>
     
 <p>„Гражданска отговорност“ (ГО) е единствената задължителна застраховка за всяка регистрирана кола в България. Срокът ѝ е лесно да се изпусне, защото никой не те подсеща — а последствията са глоба, спряна регистрация и плащане от собствения джоб при катастрофа.</p>
 
@@ -111,10 +126,10 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
 
 <h2>Какво става, ако изтече</h2>
 <table>
-<tr><th>Нарушение</th><th>Глоба</th></tr>
-<tr><td>Собственик без валидна „Гражданска отговорност“</td><td>127,82 € (250 лв.)</td></tr>
-<tr><td>Водач, който управлява кола без валидна ГО (не е собственик)</td><td>204,52 € (400 лв.)</td></tr>
-<tr><td>Няма валиден стикер / не носиш контролния талон</td><td>25,56 € (50 лв.)</td></tr>
+<tr><th>Нарушение</th><th>Санкция</th></tr>
+<tr><td>Собственик без валидна „Гражданска отговорност“</td><td>глоба по Кодекса за застраховането</td></tr>
+<tr><td>Водач, който управлява кола без валидна ГО (не е собственик)</td><td>глоба по Кодекса за застраховането — по-висока от тази за собственика</td></tr>
+<tr><td>Няма валиден стикер / не носиш контролния талон</td><td>по-малка глоба</td></tr>
 </table>
 <p>Глобата е най-малкият проблем. При кола без ГО в системата регистрацията може да бъде <b>прекратена служебно</b>, а при катастрофа по твоя вина щетите на другия се плащат от Гаранционния фонд, който после си ги търси от теб.</p>
 
@@ -130,9 +145,17 @@ footer .wrap{display:flex; flex-wrap:wrap; gap:8px 20px;}
         <h3>Нека приложението да помни вместо теб</h3>
         <p>„Моят автомобил“ пази сроковете на гражданската, винетката, прегледа и каското и напомня 30, 15, 7 и 1 ден преди да изтекат. Без регистрация.</p>
       </div>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" rel="noopener">Изтегли от Google Play</a>
+      <a class="btn" href="https://parkbook.bg/app/">Изтегли приложението</a>
     </div>
-    <p class="small">Информацията е обща и не е правен съвет. Размерите на глобите и таксите са по действащите към датата на статията закони и наредби и могат да се променят — проверявайте в официалните източници.</p>
+    <div class="more">
+<h2>Прочети още</h2>
+<div class="list">
+<a class="card" href="../kasko-ili-grazhdanska-otgovornost-razlikata/"><h3>Каско или гражданска отговорност: каква е разликата</h3><p>Какво покрива задължителната ГО и какво — доброволното каско, и кога каското си струва.</p></a>
+<a class="card" href="../globi-bez-go-vinetka-pregled-2026/"><h3>Без гражданска, винетка или преглед: какво рискуваш</h3><p>Глоби, такси, спиране от движение и рискове при щета — какво следва при всеки пропуснат срок.</p></a>
+<a class="card" href="../smyana-na-sobstvenik-na-avtomobil-dokumenti/"><h3>Смяна на собственик: документи, срокове, застраховки и данък</h3><p>Какво носиш при нотариуса, срокът за КАТ и какво става с гражданската, каското и данъка.</p></a>
+</div>
+</div>
+    <p class="small">Информацията е обща и не е правен съвет. Законите и наредбите се променят — точните срокове, глоби и такси проверявайте в официалните източници.</p>
   </div>
 </main>
 <footer>
