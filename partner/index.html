@@ -177,7 +177,7 @@ async function api(body){
 }
 async function load(){
   if(!key){ document.getElementById('root').innerHTML = `<div class="center"><b>Няма ключ за достъп.</b><div class="muted" style="margin-top:8px;">Отворете личния линк, който получихте от PARKBOOK.</div></div>`; return; }
-  const data = await api({action:'me'});
+  const data = await api(PREVIEW ? {action:'me', preview:true} : {action:'me'});
   if(data.error === 'invalid_key'){
     try{ localStorage.removeItem(KEY_STORE); }catch(e){}
     document.getElementById('root').innerHTML = `<div class="center"><b>Линкът не е валиден или е спрян.</b><div class="muted" style="margin-top:8px;">Свържете се с нас за нов: support@parkbook.bg · 0894 900 690</div></div>`; return;
