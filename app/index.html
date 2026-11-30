@@ -85,12 +85,14 @@ document.getElementById('ios').href = IOS;
 var ua = navigator.userAgent || '';
 var isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 var isAndroid = /Android/i.test(ua);
-function logView(page){ try{ fetch("https://zqpomakbhmqhdeuefdfj.supabase.co/rest/v1/rpc/log_site_view", {method:"POST", keepalive:true,
+// 30.11.2026: автоматичните проверки на линка (ботове на Meta при преглед на рекламата и др.) не се броят — при тях navigator.webdriver е true
+var BOT = navigator.webdriver === true;
+function logView(page){ if(BOT) return; try{ fetch("https://zqpomakbhmqhdeuefdfj.supabase.co/rest/v1/rpc/log_site_view", {method:"POST", keepalive:true,
   headers:{"Content-Type":"application/json", "apikey":"sb_publishable_TMj8xYglcKFXlCdEx-r0kg_wCxeJ45x", "Authorization":"Bearer sb_publishable_TMj8xYglcKFXlCdEx-r0kg_wCxeJ45x"},
   body:JSON.stringify({p_page: page})}).catch(function(){}); }catch(e){} }
 // по реклама/видео — и от какъв телефон (via:<кампания>:android|ios|pc), за да се види кое видео води до кой магазин
 if(CAMP) logView('via:' + CAMP + ':' + (isAndroid ? 'android' : isIos ? 'ios' : 'pc'));
-try{ fetch("https://zqpomakbhmqhdeuefdfj.supabase.co/rest/v1/rpc/log_site_view", {method:"POST", keepalive:true,
+if(!BOT) try{ fetch("https://zqpomakbhmqhdeuefdfj.supabase.co/rest/v1/rpc/log_site_view", {method:"POST", keepalive:true,
   headers:{"Content-Type":"application/json", "apikey":"sb_publishable_TMj8xYglcKFXlCdEx-r0kg_wCxeJ45x", "Authorization":"Bearer sb_publishable_TMj8xYglcKFXlCdEx-r0kg_wCxeJ45x"},
   body:JSON.stringify({p_page: CODE ? 'code:' + CODE : (P ? 'qr:' + P : (CAMP ? 'ad:' + CAMP : 'app'))})}).catch(function(){}); }catch(e){}
 // 30.11.2026: линк с код И кампания (напр. профила: ?code=AUTO30&utm_campaign=bio_ig) — броим и кампанията, иначе в „Реклами и видеа“ общият брой е 0
