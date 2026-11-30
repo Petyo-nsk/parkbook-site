@@ -63,7 +63,9 @@ var Q = new URLSearchParams(location.search), P = (Q.get('p') || '').toLowerCase
 var CODE = (Q.get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
 // 28.11.2026: ?v=1 … ?v=5 — кратък линк за всяко UGC видео (= utm_campaign ugc-v1 …); броим посещенията и телефона по видео
 var V = (Q.get('v') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
-var CAMP = (Q.get('utm_campaign') || (V ? 'ugc-v' + V : '')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+// 30.11.2026: utm_content се добавя към името (silno_11_2026 + A → silno_11_2026-a), за да се вижда в админ панела кое видео/линк води хора
+var CT = (Q.get('utm_content') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16);
+var CAMP = ((Q.get('utm_campaign') || (V ? 'ugc-v' + V : '')) + (Q.get('utm_campaign') && CT ? '-' + CT : '')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
 var PLAY = 'https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil&referrer='
   + encodeURIComponent(CAMP ? 'utm_source=' + (Q.get('utm_source') ? 'meta' : (V ? 'ugc' : 'meta')) + '&utm_medium=' + (Q.get('utm_source') || !V ? 'paid_social' : 'video') + '&utm_campaign=' + CAMP + (CODE ? '&utm_content=' + CODE : '')
                            : (P ? 'utm_source=qr&utm_medium=card&utm_campaign=' + P : 'utm_source=site&utm_medium=app_page&utm_campaign=parkbook'));
@@ -87,6 +89,8 @@ if(CAMP) logView('via:' + CAMP + ':' + (isAndroid ? 'android' : isIos ? 'ios' : 
 try{ fetch("https://zqpomakbhmqhdeuefdfj.supabase.co/rest/v1/rpc/log_site_view", {method:"POST", keepalive:true,
   headers:{"Content-Type":"application/json", "apikey":"sb_publishable_TMj8xYglcKFXlCdEx-r0kg_wCxeJ45x", "Authorization":"Bearer sb_publishable_TMj8xYglcKFXlCdEx-r0kg_wCxeJ45x"},
   body:JSON.stringify({p_page: CODE ? 'code:' + CODE : (P ? 'qr:' + P : (CAMP ? 'ad:' + CAMP : 'app'))})}).catch(function(){}); }catch(e){}
+// 30.11.2026: линк с код И кампания (напр. профила: ?code=AUTO30&utm_campaign=bio_ig) — броим и кампанията, иначе в „Реклами и видеа“ общият брой е 0
+if(CODE && CAMP) logView('ad:' + CAMP);
 // 27.11.2026: Android + код → НЕ прехвърляме веднага: показваме кода, „Копирай“ и стъпките (в Google Play кодът не се пренася)
 function copyCode(btn){
   var done = function(){ if(btn){ btn.textContent = '✓ Кодът е копиран'; } };
