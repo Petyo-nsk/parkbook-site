@@ -66,6 +66,10 @@ var V = (Q.get('v') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12);
 // 30.11.2026: utm_content се добавя към името (silno_11_2026 + A → silno_11_2026-a), за да се вижда в админ панела кое видео/линк води хора
 var CT = (Q.get('utm_content') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 16);
 var CAMP = ((Q.get('utm_campaign') || (V ? 'ugc-v' + V : '')) + (Q.get('utm_campaign') && CT ? '-' + CT : '')).toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+// 01.12.2026: линкът в профила (bio_ig / bio_fb) и общият линк в историите (org_story) не казват кое видео е → добавяме деня на най-новото видео в момента
+// (Reel: Instagram в 18:00, Facebook в 22:00; историята във Facebook в 22:00). Напр. bio_ig-0112 = дошли през профила, докато най-новият Reel е от 01.12.
+var SHIFT = { bio_ig: 18, bio_fb: 22, org_story: 22 };
+if(SHIFT[CAMP] != null){ var SD = new Date(Date.now() - SHIFT[CAMP] * 3600000); CAMP += '-' + ('0' + SD.getDate()).slice(-2) + ('0' + (SD.getMonth() + 1)).slice(-2); }
 var PLAY = 'https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil&referrer='
   + encodeURIComponent(CAMP ? 'utm_source=' + (Q.get('utm_source') ? 'meta' : (V ? 'ugc' : 'meta')) + '&utm_medium=' + (Q.get('utm_source') || !V ? 'paid_social' : 'video') + '&utm_campaign=' + CAMP + (CODE ? '&utm_content=' + CODE : '')
                            : (P ? 'utm_source=qr&utm_medium=card&utm_campaign=' + P : 'utm_source=site&utm_medium=app_page&utm_campaign=parkbook'));
