@@ -236,9 +236,15 @@ function codesHtml(){
 
 function reportHtml(codeMode){
   const cur = new Date().toISOString().slice(0, 7);
-  const per = D.links.find(l=>l.commission_eur) ? D.links.find(l=>l.commission_eur).commission_eur : 0;
-  const pctL = D.links.find(l=>Number(l.commission_pct));
-  const pctTxt = pctL ? (per ? ' + ' : ' · ') + Number(pctL.commission_pct) + '% от цената' : '';
+  // 30.11.2026: формулата се показва само когато всички пуснати услуги са с еднакви условия.
+  // При различни условия (напр. 5 € за услугите с вземане, 2 % за ГО, 5 % за каско) — „по условията на всяка услуга горе“,
+  // за да не изглежда, че един процент важи за всичко. Сумата се смята на сървъра поотделно за всяка услуга.
+  const act = D.links.filter(l=>l.active), LL = act.length ? act : D.links;
+  const kinds = new Set(LL.map(l=>(Number(l.commission_eur) || 0) + '|' + (Number(l.commission_pct) || 0)));
+  const one = kinds.size === 1 && LL.length > 0;
+  const per = one ? Number(LL[0].commission_eur) || 0 : 0;
+  const pct = one ? Number(LL[0].commission_pct) || 0 : 0;
+  const pctTxt = one ? (pct ? (per ? ' + ' : ' · ') + pct + '% от сумата' : '') : ' · сумата е по условията на всяка услуга горе';
   // Текущият период: тримесечие (по договора) или месец
   const Q = isQ() ? quarterOf(cur) : null;
   const inPeriod = x => Q ? Q.months.includes(x.month) : x.month === cur;
