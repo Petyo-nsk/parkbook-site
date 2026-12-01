@@ -142,10 +142,41 @@ header{position:sticky; top:0; z-index:20; background:rgba(13,15,18,.86); backdr
 .stop .num{position:absolute; left:50%; top:166px; transform:translateX(-50%); font-family:var(--display); font-weight:800; font-size:22px}
 .s1{left:12%} .s2{left:38%} .s3{left:63%} .s4{left:88%}
 .s1 .num{color:var(--green)} .s2 .num{color:var(--yellow)} .s3 .num{color:var(--orange)} .s4 .num{color:var(--red)}
-.roadCar{position:absolute; top:132px; left:0; width:110px; transform:translateX(18cqw); filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
+.roadCar{position:absolute; top:132px; left:0; width:110px; transform:translateX(calc(12cqw - 55px)); filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
 .colors{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:44px; color:var(--soft); font-size:15px}
 .colors span{display:inline-flex; align-items:center; gap:10px}
 .colors i{width:12px; height:12px; border-radius:50%}
+
+/* ===== Включи известията ===== */
+.notif{padding-top:clamp(64px,8vw,110px)}
+.nGrid{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; align-items:center}
+.nGrid h2{font-size:clamp(30px,3.6vw,52px); line-height:1.07; font-weight:800; margin-bottom:16px}
+.nGrid h2 em{font-style:normal; color:var(--neon)}
+.nLead{color:var(--soft); font-size:18px; margin:0 0 28px; max-width:34em}
+.nSteps{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+.nSteps li{display:grid; grid-template-columns:44px 1fr; gap:16px; align-items:start; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px 20px}
+.nSteps .ic{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:rgba(198,244,50,.1)}
+.nSteps b{display:block; font-size:17px; margin-bottom:4px}
+.nSteps span{color:var(--muted); font-size:15px}
+.nSteps kbd{font:inherit; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:6px; padding:0 6px}
+.nVisual{position:relative; display:grid; gap:16px}
+.sysPrompt{background:#20242b; border:1px solid #333944; border-radius:24px; padding:24px; box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.sysPrompt .app{display:flex; align-items:center; gap:12px; margin-bottom:12px}
+.sysPrompt .app svg{width:44px; height:44px; background:#14171c; border-radius:12px; padding:4px}
+.sysPrompt p{margin:0 0 18px; font-weight:700; font-size:17px; line-height:1.35}
+.sysPrompt .btns{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.sysPrompt .btns span{display:grid; place-items:center; height:46px; border-radius:12px; font-weight:800; font-size:15px; background:#2a2f37; color:var(--muted)}
+.sysPrompt .btns .yes{background:var(--neon); color:#111; box-shadow:0 0 0 4px rgba(198,244,50,.18)}
+.osBox{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.os{background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px 20px; font-size:14px; color:var(--soft)}
+.os b{display:flex; align-items:center; gap:8px; color:var(--ink); font-size:15px; margin-bottom:8px}
+.os b svg{width:18px; height:18px}
+.trick{display:flex; gap:14px; align-items:center; background:linear-gradient(160deg,#1f2716,#14180f); border:1px solid rgba(198,244,50,.35); border-radius:18px; padding:16px 20px; font-size:15px; color:var(--soft)}
+.trick strong{color:var(--neon)}
+.tapDots{display:flex; gap:4px; flex:none}
+.tapDots i{width:8px; height:8px; border-radius:50%; background:var(--neon); opacity:.35}
+@media (prefers-reduced-motion:no-preference){ .tapDots i{animation:tap 1.6s infinite} .tapDots i:nth-child(2){animation-delay:.12s} .tapDots i:nth-child(3){animation-delay:.24s} .tapDots i:nth-child(4){animation-delay:.36s} .tapDots i:nth-child(5){animation-delay:.48s} }
+@keyframes tap{0%,60%,100%{opacity:.35; transform:none} 20%{opacity:1; transform:scale(1.4)}}
 
 /* ===== Видеата ===== */
 .videos .sectionHead{margin-bottom:48px}
@@ -267,11 +298,17 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
     .rv{animation:rise linear both; animation-timeline:view(); animation-range:entry 0% cover 22%}
-    .roadCar{animation:drive linear both; animation-timeline:view(); animation-range:cover 10% cover 70%}
   }
 }
 @keyframes rise{from{opacity:0; transform:translateY(28px)}}
-@keyframes drive{from{transform:translateX(2cqw)} to{transform:translateX(calc(100cqw - 120px))}}
+/* Колата тръгва, щом „пътят“ се покаже на екрана (JS слага .go), спира на всяка спирка и пристига на „1 ден“; спирката светва */
+@media (prefers-reduced-motion:no-preference){
+  .track.go .roadCar{animation:drive 6.5s cubic-bezier(.45,.05,.35,1) both}
+  .track.go .s1 .card{animation:lit 1.4s .1s both} .track.go .s2 .card{animation:lit 1.4s 1.9s both} .track.go .s3 .card{animation:lit 1.4s 3.8s both} .track.go .s4 .card{animation:litEnd 1s 5.7s both}
+}
+@keyframes drive{0%,8%{transform:translateX(calc(12cqw - 55px))} 28%,38%{transform:translateX(calc(38cqw - 55px))} 58%,68%{transform:translateX(calc(63cqw - 55px))} 88%,100%{transform:translateX(calc(88cqw - 55px))}}
+@keyframes lit{0%,100%{border-color:var(--line); transform:none} 25%,75%{border-color:var(--neon); transform:translateY(-4px)}}
+@keyframes litEnd{from{border-color:var(--line)} to{border-color:var(--neon); transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .mascot .car, .mascot.jump .car, .mascot.blink .lid{animation:none !important}
@@ -280,6 +317,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
 
 /* ===== Телефон ===== */
 @media (max-width:900px){
+  .nGrid, .osBox{grid-template-columns:1fr}
   .heroGrid, .sectionHead, .plans, .finalBox, .faqGrid, .contact, .extra, .companyDlg .two{grid-template-columns:1fr}
   .hero{padding:22px 0 56px}
   .stage{height:560px; margin-top:10px}
@@ -313,6 +351,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
 {"@type":"Question","name":"Колко струва?","acceptedAnswer":{"@type":"Answer","text":"Дневниците за масло, гуми, зареждания и веригата на мотора са безплатни за 1 кола и 1 мотор. Сроковете на гражданската, винетката, прегледа и каското са с Премиум — 5,99 € на година."}},
 {"@type":"Question","name":"Кога ще ми напомни?","acceptedAnswer":{"@type":"Answer","text":"С Премиум инсталираното приложение ти праща известие 30, 15, 7 и 1 ден преди да изтече гражданската, винетката, прегледът или каското."}},
 {"@type":"Question","name":"Как се проверява винетката?","acceptedAnswer":{"@type":"Answer","text":"По регистрационния номер на колата: въвеждаш го веднъж и приложението проверява до кога важи е-винетката."}},
+{"@type":"Question","name":"Не ми идват известия. Какво да направя?","acceptedAnswer":{"@type":"Answer","text":"Натисни бързо 5 пъти „Моят автомобил“ горе в приложението — след 10 секунди трябва да дойде тестово известие. Ако не дойде, включи известията от настройките на телефона: Android — Настройки → Приложения → Моят автомобил → Известия; iPhone — Настройки → Известия → Моят автомобил."}},
 {"@type":"Question","name":"Какво значат цветовете?","acceptedAnswer":{"@type":"Answer","text":"Червено — остават 7 дни или по-малко, или срокът вече е изтекъл. Жълто — до 15 дни. Зелено — има достатъчно време."}}
 ]}</script>
 </head>
@@ -352,6 +391,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
     <a class="brand" href="#main"><img src="img/logo.png" width="1120" height="260" alt="parkbook" fetchpriority="high"></a>
     <nav aria-label="Меню / Menu">
       <a href="#how"><span lang="bg">Как работи</span><span lang="en">How it works</span></a>
+      <a href="#notif"><span lang="bg">Известия</span><span lang="en">Notifications</span></a>
       <a href="#app"><span lang="bg">Функции</span><span lang="en">Features</span></a>
       <a href="#price"><span lang="bg">Цени</span><span lang="en">Pricing</span></a>
       <a href="#faq"><span lang="bg">Въпроси</span><span lang="en">FAQ</span></a>
@@ -364,6 +404,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
   <nav class="mnav" aria-label="Меню / Menu">
     <div class="wrap">
       <a href="#how"><span lang="bg">Как работи</span><span lang="en">How it works</span></a>
+      <a href="#notif"><span lang="bg">Известия</span><span lang="en">Notifications</span></a>
       <a href="#app"><span lang="bg">Функции</span><span lang="en">Features</span></a>
       <a href="#price"><span lang="bg">Цени</span><span lang="en">Pricing</span></a>
       <a href="#faq"><span lang="bg">Въпроси</span><span lang="en">FAQ</span></a>
@@ -452,6 +493,37 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
       <span><i style="background:var(--red)"></i><span lang="bg">Червено — 7 дни или по-малко, или изтекло</span><span lang="en">Red — 7 days or less, or expired</span></span>
       <span><i style="background:var(--yellow)"></i><span lang="bg">Жълто — до 15 дни</span><span lang="en">Yellow — up to 15 days</span></span>
       <span><i style="background:var(--green)"></i><span lang="bg">Зелено — има време</span><span lang="en">Green — plenty of time</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- 01.12.2026: известията — най-важното; без тях няма напомняне -->
+<section class="notif" id="notif">
+  <div class="wrap nGrid">
+    <div class="rv">
+      <span class="label" lang="bg">Важно</span><span class="label" lang="en">Important</span>
+      <h2 lang="bg">Включи известията. <em>Без тях няма напомняне.</em></h2>
+      <h2 lang="en">Turn on notifications. <em>No notifications, no reminders.</em></h2>
+      <p class="nLead" lang="bg">Напомнянията идват като известие на телефона — дори когато приложението е затворено и няма интернет. Включването отнема 10 секунди.</p>
+      <p class="nLead" lang="en">Reminders arrive as phone notifications — even when the app is closed and offline. Turning them on takes 10 seconds.</p>
+      <ul class="nSteps">
+        <li><span class="ic"><svg class="icon"><use href="#i-bell"/></svg></span><span><b lang="bg">Натисни „Разреши“</b><b lang="en">Tap “Allow”</b><span lang="bg">Когато въведеш първия срок, телефонът пита дали „Моят автомобил“ може да праща известия. Избери „Разреши“.</span><span lang="en">When you add your first deadline, the phone asks if “My Car” may send notifications. Choose “Allow”.</span></span></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-star"/></svg></span><span><b lang="bg">Провери с тестово известие</b><b lang="en">Check with a test notification</b><span lang="bg">Натисни бързо 5 пъти името <kbd>Моят автомобил</kbd> горе в приложението. След 10 секунди идва тестово известие. Не дойде ли — известията са спрени.</span><span lang="en">Tap the name <kbd>My Car</kbd> at the top of the app 5 times quickly. A test notification arrives after 10 seconds. If it doesn’t, notifications are off.</span></span></li>
+        <li><span class="ic"><svg class="icon"><use href="#i-lock"/></svg></span><span><b lang="bg">Отказал си? Включи ги от настройките</b><b lang="en">Said no? Turn them on in settings</b><span lang="bg">Пътят за Android и iPhone е показан тук. Напомнянията за документите са с Премиум.</span><span lang="en">The path for Android and iPhone is shown here. Document reminders come with Premium.</span></span></li>
+      </ul>
+    </div>
+    <div class="nVisual rv">
+      <div class="sysPrompt" aria-hidden="true">
+        <div class="app"><svg viewBox="16 14 70 66"><use href="#car"/></svg><b lang="bg">Моят автомобил</b><b lang="en">My Car</b></div>
+        <p lang="bg">Да се разреши ли на „Моят автомобил“ да ви изпраща известия?</p>
+        <p lang="en">Allow “My Car” to send you notifications?</p>
+        <div class="btns"><span lang="bg">Не разрешавай</span><span lang="en">Don’t allow</span><span class="yes" lang="bg">Разреши</span><span class="yes" lang="en">Allow</span></div>
+      </div>
+      <div class="osBox">
+        <div class="os"><b><svg aria-hidden="true"><use href="#gplay"/></svg>Android</b><span lang="bg">Настройки → Приложения → Моят автомобил → Известия → включи</span><span lang="en">Settings → Apps → My Car → Notifications → on</span></div>
+        <div class="os"><b><svg aria-hidden="true"><use href="#apple"/></svg>iPhone</b><span lang="bg">Настройки → Известия → Моят автомобил → Разреши известия</span><span lang="en">Settings → Notifications → My Car → Allow Notifications</span></div>
+      </div>
+      <div class="trick"><span class="tapDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span lang="bg"><strong>Скрит трик:</strong> 5 бързи натискания на „Моят автомобил“ = тестово известие след 10 сек.</span><span lang="en"><strong>Hidden trick:</strong> 5 quick taps on “My Car” = a test notification in 10 s.</span></div>
     </div>
   </div>
 </section>
@@ -641,6 +713,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
         <details><summary>Колко струва?</summary><p>Дневниците за масло, гуми, зареждания и веригата на мотора са безплатни за 1 кола и 1 мотор. Сроковете на гражданската, винетката, прегледа и каското са с Премиум — 5,99 € на година.</p></details>
         <details><summary>Кога ще ми напомни?</summary><p>С Премиум инсталираното приложение ти праща известие 30, 15, 7 и 1 ден преди да изтече гражданската, винетката, прегледът или каското.</p></details>
         <details><summary>Как се проверява винетката?</summary><p>По регистрационния номер на колата: въвеждаш го веднъж и приложението проверява до кога важи е-винетката.</p></details>
+        <details><summary>Не ми идват известия. Какво да направя?</summary><p>Провери дали са включени: натисни бързо 5 пъти „Моят автомобил“ горе в приложението — след 10 секунди трябва да дойде тестово известие. Ако не дойде, включи ги от настройките на телефона: Android — Настройки → Приложения → Моят автомобил → Известия; iPhone — Настройки → Известия → Моят автомобил. Напомнянията за документите са с Премиум.</p></details>
         <details><summary>Какво значат цветовете?</summary><p>Червено — остават 7 дни или по-малко, или срокът вече е изтекъл. Жълто — до 15 дни. Зелено — има достатъчно време.</p></details>
       </div>
       <div class="faq" lang="en">
@@ -649,6 +722,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
         <details><summary>How much does it cost?</summary><p>The logs for oil, tyres, refuels and the motorcycle chain are free for 1 car and 1 motorcycle. Insurance, vignette, inspection and casco deadlines come with Premium — €5.99 a year.</p></details>
         <details><summary>When will it remind me?</summary><p>With Premium, the installed app sends a notification 30, 15, 7 and 1 day before your insurance, vignette, inspection or casco expires.</p></details>
         <details><summary>How is the vignette checked?</summary><p>By the car’s plate number: you enter it once and the app checks how long the e-vignette is valid.</p></details>
+        <details><summary>I don’t get notifications. What should I do?</summary><p>Check they are on: tap “My Car” at the top of the app 5 times quickly — a test notification should arrive in 10 seconds. If it doesn’t, turn them on in your phone settings: Android — Settings → Apps → My Car → Notifications; iPhone — Settings → Notifications → My Car. Document reminders come with Premium.</p></details>
         <details><summary>What do the colours mean?</summary><p>Red — 7 days or less left, or already expired. Yellow — up to 15 days. Green — plenty of time.</p></details>
       </div>
     </div>
@@ -824,6 +898,16 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
     ph.style.transform = `translateX(-50%) rotateY(${(-16 + x * 18).toFixed(1)}deg) rotateX(${(6 - y * 10).toFixed(1)}deg) rotateZ(2deg)`;
   });
   st.addEventListener('pointerleave', ()=>{ ph.style.transform = ''; });
+})();
+
+// ==== „Пътят на сроковете“: колата тръгва всеки път, когато секцията се покаже (работи и в рамка/iframe) ====
+(function(){
+  const t = document.querySelector('.road .track');
+  if(!t || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.intersectionRatio >= .5 && !t.classList.contains('go')){ void t.offsetWidth; t.classList.add('go'); }
+    else if(!e.isIntersecting) t.classList.remove('go');   // излезе ли от екрана — следващия път тръгва отначало
+  }), {threshold:[0, .5]}).observe(t);
 })();
 
 // ==== Живият талисман ====
