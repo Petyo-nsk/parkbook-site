@@ -342,6 +342,25 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
   .companyDlg{padding:26px 20px} .companyDlg dl div{grid-template-columns:1fr; gap:2px}
 }
 @media (max-width:420px){ .badge{flex:1 1 100%} .chip{font-size:14px; padding:10px 12px} }
+/* ===== Фон „Нощен път“ (01.12.2026): път към хоризонта зад цялата страница; разделителната линия „тече“ ===== */
+.bgRoad{position:fixed; inset:0; z-index:-1; pointer-events:none}
+.bgRoad svg{position:absolute; inset:0; width:100%; height:100%}
+.bgRoad .dash{stroke-dasharray:26 34; animation:roadDash 1.6s linear infinite}
+@keyframes roadDash{to{stroke-dashoffset:-60}}
+.bgRoad::after{content:""; position:absolute; inset:0; background:radial-gradient(ellipse 80% 60% at 50% 100%, transparent 40%, rgba(13,15,18,.75) 100%)}
+.road, .bento, .support{background:rgba(18,21,25,.62)}
+header{background:rgba(13,15,18,.78)}
+@media (prefers-reduced-motion:reduce){ .bgRoad .dash{animation:none} }
+
+/* ===== Звук (по избор): кръгло копче долу вляво; браузърът пуска звук само след натискане ===== */
+.sndBtn{position:fixed; left:max(14px, env(safe-area-inset-left, 0px)); bottom:max(14px, env(safe-area-inset-bottom, 0px)); z-index:40; width:48px; height:48px; border-radius:50%; border:1px solid var(--line); background:rgba(23,26,31,.92); color:var(--muted); display:grid; place-items:center; cursor:pointer; box-shadow:0 10px 24px rgba(0,0,0,.4); transition:transform .2s var(--ease), border-color .2s var(--ease)}
+.sndBtn:hover{transform:translateY(-2px); border-color:#3a3f47}
+.sndBtn svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.sndBtn .on{display:none}
+.sndBtn[aria-pressed="true"]{color:#111; background:var(--neon); border-color:var(--neon)}
+.sndBtn[aria-pressed="true"] .on{display:block} .sndBtn[aria-pressed="true"] .off{display:none}
+.sndTip{position:fixed; left:72px; bottom:24px; z-index:40; background:var(--ink); color:#111; font-weight:700; font-size:13px; padding:7px 12px; border-radius:10px; opacity:0; transform:translateX(-6px); transition:opacity .3s, transform .3s; pointer-events:none}
+.sndTip.on{opacity:1; transform:none}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://parkbook.bg/#org","name":"PARKBOOK","legalName":"„Паркбоок“ ЕООД","alternateName":"Parkbook Ltd.","url":"https://parkbook.bg/","logo":"https://parkbook.bg/img/mark-512.png","email":"support@parkbook.bg","telephone":"+359894900690","identifier":{"@type":"PropertyValue","propertyID":"ЕИК","value":"208335426"},"address":{"@type":"PostalAddress","addressLocality":"Бургас","addressCountry":"BG"},"sameAs":["https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil","https://apps.apple.com/bg/app/id6827665344"]},{"@type":"MobileApplication","name":"Моят автомобил – ГО и винетка","alternateName":"My Car – Insurance & Vignette","operatingSystem":"Android, iOS","applicationCategory":"UtilitiesApplication","inLanguage":["bg","en"],"description":"Напомня кога изтичат гражданската, винетката, прегледът и каското на колата — 30, 15, 7 и 1 ден преди срока.","image":"https://parkbook.bg/img/icon-512.png","publisher":{"@id":"https://parkbook.bg/#org"},"installUrl":"https://parkbook.bg/app/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","ratingCount":"16","bestRating":"5","worstRating":"1"}}]}</script>
 <!-- Оценката е от публичната страница в Google Play (проверена на 28.11.2026: 5,0 от 16 оценки). Обновявай само с истински данни — и тук, и в .proof долу. -->
@@ -356,6 +375,25 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
 ]}</script>
 </head>
 <body>
+<div class="bgRoad" aria-hidden="true">
+  <svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <linearGradient id="asph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14171b" stop-opacity="0"/><stop offset=".35" stop-color="#171b20" stop-opacity=".9"/><stop offset="1" stop-color="#1b1f25"/></linearGradient>
+      <radialGradient id="horizon" cx=".56" cy=".36" r=".5"><stop offset="0" stop-color="#C6F432" stop-opacity=".22"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></radialGradient>
+      <linearGradient id="edge" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C6F432" stop-opacity=".55"/><stop offset="1" stop-color="#C6F432" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1000" height="1000" fill="url(#horizon)"/>
+    <polygon points="80,1000 920,1000 572,360 548,360" fill="url(#asph)"/>
+    <line x1="80" y1="1000" x2="548" y2="360" stroke="url(#edge)" stroke-width="4"/>
+    <line x1="920" y1="1000" x2="572" y2="360" stroke="url(#edge)" stroke-width="4"/>
+    <line class="dash" x1="500" y1="1000" x2="560" y2="360" stroke="#f6c64a" stroke-opacity=".38" stroke-width="7"/>
+  </svg>
+</div>
+<button class="sndBtn" id="sndBtn" type="button" aria-pressed="false" aria-label="Звук / Sound" title="Звук / Sound">
+  <svg class="off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/></svg>
+  <svg class="on" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+</button>
+<div class="sndTip" id="sndTip"><span lang="bg">Пусни звука 🔊</span><span lang="en">Turn on sound 🔊</span></div>
 <a class="skip" href="#main"><span lang="bg">Към съдържанието</span><span lang="en">Skip to content</span></a>
 
 <!-- Иконите (една линейна серия, без емоджита) и колата-талисман -->
@@ -1010,6 +1048,38 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
   if (ok && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { p.classList.add('on'); p.src = 'video/logo-parkirane.webm'; p.play().catch(function(){}); io.disconnect(); } }); }, { threshold: 0.6 });
     io.observe(p);
+  }
+})();
+</script>
+<script>
+// ==== Звук (01.12.2026): изключен по подразбиране; файловете се теглят чак след натискане. Музиката е тиха;
+// клаксон при натискане на талисмана; двигател, когато колата тръгне по „пътя на сроковете“; известие при „Включи известията“.
+(function(){
+  var on = false, btn = document.getElementById('sndBtn'), tip = document.getElementById('sndTip'), music, fx;
+  function load(){
+    if(fx) return;
+    var A = function(f, v){ var a = new Audio('audio/' + f); a.volume = v; return a; };
+    music = A('neon-spokoina.mp3', .16); music.loop = true;
+    fx = { horn: A('klakson-vesel.mp3', .55), engine: A('dvigatel-start.mp3', .45), pop: A('pop-izvestie.mp3', .6), ding: A('dzan-uspeh.mp3', .5) };
+  }
+  function play(k){ if(!on || !fx) return; var a = fx[k]; try{ a.currentTime = 0; a.play().catch(function(){}); }catch(e){} }
+  btn.addEventListener('click', function(){
+    on = !on; btn.setAttribute('aria-pressed', on); tip.classList.remove('on');
+    if(on){ load(); music.play().catch(function(){}); play('ding'); } else if(music) music.pause();
+  });
+  window.__snd = function(){ return { on: on, music: music ? !music.paused : false }; };
+  // кратка подсказка до копчето след 4 сек. (веднъж на посещение)
+  setTimeout(function(){ if(!on){ tip.classList.add('on'); setTimeout(function(){ tip.classList.remove('on'); }, 3500); } }, 4000);
+  var m = document.getElementById('mascot'); if(m) m.addEventListener('click', function(){ play('horn'); });
+  document.querySelectorAll('.badge, .btn.main').forEach(function(b){ b.addEventListener('click', function(){ play('ding'); }); });
+  if('IntersectionObserver' in window){
+    var seen = new WeakSet();
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(e.intersectionRatio >= .5 && !seen.has(e.target)){ seen.add(e.target); play(e.target.dataset.snd); }
+      else if(!e.isIntersecting) seen.delete(e.target);
+    }); }, {threshold:[0, .5]});
+    var t = document.querySelector('.road .track'); if(t){ t.dataset.snd = 'engine'; io.observe(t); }
+    var n = document.querySelector('.sysPrompt'); if(n){ n.dataset.snd = 'pop'; io.observe(n); }
   }
 })();
 </script>
