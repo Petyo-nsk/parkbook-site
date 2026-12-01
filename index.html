@@ -89,7 +89,7 @@ header{position:sticky; top:0; z-index:20; background:rgba(13,15,18,.86); backdr
 .heroGrid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; position:relative; z-index:2}
 .kicker{display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:var(--muted); margin-bottom:24px}
 .kicker i{width:8px; height:8px; border-radius:50%; background:var(--neon); box-shadow:0 0 12px var(--neon)}
-.hero h1{font-size:clamp(40px, 5.4vw, 80px); line-height:1.03; font-weight:800}
+.hero h1{font-size:clamp(44px, 5.4vw, 80px); line-height:1.03; font-weight:800}
 .hero h1 em{font-style:normal; color:var(--neon)}
 .lead{font-size:clamp(17px, 1.5vw, 20px); color:var(--soft); max-width:31em; margin:26px 0 32px}
 .proof{display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px; margin-top:28px; color:var(--muted); font-size:15px}
@@ -125,6 +125,21 @@ header{position:sticky; top:0; z-index:20; background:rgba(13,15,18,.86); backdr
 @keyframes mJump{0%{transform:translateY(0)} 35%{transform:translateY(-9px) scale(1.04,.96)} 70%{transform:translateY(1px) scale(.98,1.02)} 100%{transform:translateY(0)}}
 .bubble{position:absolute; right:60%; bottom:88%; width:max-content; max-width:min(280px,70vw); background:var(--ink); color:#111316; font-weight:700; font-size:14px; line-height:1.35; padding:10px 14px; border-radius:14px 14px 4px 14px; box-shadow:0 12px 30px rgba(0,0,0,.4); opacity:0; transform:translateY(6px); pointer-events:none; transition:opacity .25s var(--ease), transform .25s var(--ease)}
 .bubble.on{opacity:1; transform:none}
+
+/* ===== Лента „Партньори в приложението“ — имена и лога (правото е по чл. 9, ал. 1 от договорите с партньорите) ===== */
+.partnersStrip{padding:0 0 clamp(56px,7vw,88px); position:relative; z-index:2}
+.pStrip{display:flex; flex-wrap:wrap; align-items:center; gap:12px 14px; border-top:1px solid var(--line); padding-top:26px}
+.pStrip .t{color:var(--muted); font-size:14px; font-weight:700; margin-right:6px}
+.pChip{display:inline-flex; align-items:center; gap:12px; padding:8px 16px 8px 8px; border-radius:12px; background:rgba(23,26,31,.75); border:1px solid var(--line); font-weight:700; font-size:15px; white-space:nowrap}
+.pChip small{display:block; color:var(--muted); font-weight:600; font-size:13px; line-height:1.2}
+.pTxt b{display:block; line-height:1.2}
+.pLogo{width:44px; height:44px; flex:none; border-radius:10px; overflow:hidden; background:#fff; display:grid; place-items:center}
+.pLogo img{width:100%; height:100%; object-fit:contain}
+.pLogo.ag img{object-fit:cover; transform:scale(1.9)}
+.pLogo.ku img{padding:5px}
+.pLogo.hs img{object-fit:cover; object-position:0 50%; height:100%; width:auto; max-width:none}
+.pLogo.ini{background:rgba(198,244,50,.12); color:var(--neon); font:800 14px var(--display); letter-spacing:.02em}
+.pStrip a.more{color:var(--neon); font-weight:800; font-size:14px; text-decoration:none; margin-left:4px}
 
 /* ===== Пътят на сроковете (отличителният елемент) ===== */
 .road{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden}
@@ -297,7 +312,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
 /* ===== Плавно появяване при скрол (само CSS; без JS и без „намалено движение“ — всичко се вижда веднага) ===== */
 @media (prefers-reduced-motion:no-preference){
   @supports (animation-timeline:view()){
-    .rv{animation:rise linear both; animation-timeline:view(); animation-range:entry 0% cover 22%}
+    .sectionHead.rv, .faqGrid > .rv{animation:rise linear both; animation-timeline:view(); animation-range:entry 0% cover 22%}
   }
 }
 @keyframes rise{from{opacity:0; transform:translateY(28px)}}
@@ -507,6 +522,19 @@ header{background:rgba(13,15,18,.78)}
         </button>
       </div>
     </div>
+  </div>
+</div>
+
+<div class="partnersStrip">
+  <div class="wrap pStrip">
+    <span class="t" lang="bg">Партньори в приложението — отстъпка с код:</span><span class="t" lang="en">Partners in the app — discount with a code:</span>
+    <span class="pChip"><span class="pLogo ag"><img src="img/partners/autoguard.jpg" alt="Лого Auto Guard Solutions" width="44" height="44" loading="lazy"></span><span class="pTxt"><b>Auto Guard</b><small lang="bg">София · преглед, ГО, гуми</small><small lang="en">Sofia · inspection, insurance, tyres</small></span></span>
+    <span class="pChip"><span class="pLogo ini" aria-hidden="true">SH</span><span class="pTxt"><b>Superhelp</b><small lang="bg">Варна · преглед, ГО, гуми</small><small lang="en">Varna · inspection, insurance, tyres</small></span></span>
+    <span class="pChip"><span class="pLogo ku"><img src="img/partners/kushev.jpg" alt="Лого Kushev Detailing" width="44" height="44" loading="lazy"></span><span class="pTxt"><b>Kushev Detailing</b><small lang="bg">София · детайлинг</small><small lang="en">Sofia · detailing</small></span></span>
+    <span class="pChip"><span class="pLogo"><img src="img/partners/target.jpg" alt="Лого Таргет Ауто" width="44" height="44" loading="lazy"></span><span class="pTxt"><b>Таргет Ауто</b><small lang="bg">авточасти · цялата страна</small><small lang="en">car parts · nationwide</small></span></span>
+    <span class="pChip"><span class="pLogo hs"><img src="img/partners/high-system.png" alt="Лого High System" width="44" height="44" loading="lazy"></span><span class="pTxt"><b>Хай Систем</b><small lang="bg">Петрич · автоключар</small><small lang="en">Petrich · locksmith</small></span></span>
+    <span class="pChip"><span class="pLogo"><img src="img/partners/kluchar-varna.png" alt="Лого Автоключар Георгиев" width="44" height="44" loading="lazy"></span><span class="pTxt"><b>Автоключар Георгиев</b><small lang="bg">Варна · автоключар</small><small lang="en">Varna · locksmith</small></span></span>
+    <a class="more" href="partneri/" lang="bg">Стани партньор →</a><a class="more" href="partneri/?lang=en" lang="en">Become a partner →</a>
   </div>
 </div>
 
