@@ -142,7 +142,7 @@ header{position:sticky; top:0; z-index:20; background:rgba(13,15,18,.86); backdr
 .stop .num{position:absolute; left:50%; top:166px; transform:translateX(-50%); font-family:var(--display); font-weight:800; font-size:22px}
 .s1{left:12%} .s2{left:38%} .s3{left:63%} .s4{left:88%}
 .s1 .num{color:var(--green)} .s2 .num{color:var(--yellow)} .s3 .num{color:var(--orange)} .s4 .num{color:var(--red)}
-.roadCar{position:absolute; top:132px; left:0; width:110px; transform:translateX(calc(12cqw - 55px)); filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
+.roadCar{position:absolute; z-index:3; top:132px; left:0; width:110px; transform:translateX(calc(12cqw - 55px)); filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
 .colors{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:44px; color:var(--soft); font-size:15px}
 .colors span{display:inline-flex; align-items:center; gap:10px}
 .colors i{width:12px; height:12px; border-radius:50%}
@@ -259,7 +259,7 @@ header{position:sticky; top:0; z-index:20; background:rgba(13,15,18,.86); backdr
 .finalBox h2{font-size:clamp(32px,4vw,56px); line-height:1.05; font-weight:800}
 .finalBox p{font-size:19px; margin:16px 0 26px; font-weight:600; max-width:28em}
 .finalBox .badge{background:#111; border-color:#111}
-.finalBox .mascotBig{width:min(300px,100%); justify-self:end; transform:rotate(-6deg); filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.finalBox .appIcon{width:min(240px,100%); justify-self:center; align-self:center; border-radius:24%; box-shadow:0 30px 60px rgba(0,0,0,.35), 0 0 0 6px rgba(17,17,17,.08)}
 .contact{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start}
 .contact h2{font-size:clamp(28px,3vw,42px); line-height:1.1; font-weight:800}
 .contact .mail{display:inline-block; font-family:var(--display); font-weight:600; font-size:clamp(20px,2.2vw,28px); color:var(--neon); text-decoration:none; margin:18px 0 6px}
@@ -337,7 +337,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
   .t1{min-height:400px}
   .prem{border-left:0; border-top:1px solid rgba(198,244,50,.35)}
   .helpGrid{grid-template-columns:1fr}
-  .finalBox .mascotBig{width:170px; justify-self:center}
+  .finalBox .appIcon{width:150px}
   .fgrid{grid-template-columns:1fr 1fr} .fgrid > div:first-child{grid-column:span 2}
   .companyDlg{padding:26px 20px} .companyDlg dl div{grid-template-columns:1fr; gap:2px}
 }
@@ -483,7 +483,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
     </div>
     <div class="track">
       <div class="lane" aria-hidden="true"></div>
-      <svg class="roadCar" viewBox="16 14 70 66" aria-hidden="true"><use href="#car"/></svg>
+      <svg class="roadCar" viewBox="0 0 70 66" aria-hidden="true"><use href="#car"/></svg>
       <div class="stop s1"><div class="card"><small lang="bg">30 дни преди</small><small lang="en">30 days before</small><b lang="bg">„Прегледът наближава“</b><b lang="en">“Inspection is coming up”</b></div><span class="pin"></span><span class="num">30</span></div>
       <div class="stop s2"><div class="card"><small lang="bg">15 дни преди</small><small lang="en">15 days before</small><b lang="bg">„Време е да си запишеш час“</b><b lang="en">“Time to book a slot”</b></div><span class="pin"></span><span class="num">15</span></div>
       <div class="stop s3"><div class="card"><small lang="bg">7 дни преди</small><small lang="en">7 days before</small><b lang="bg">„Гражданската изтича“</b><b lang="en">“Insurance is expiring”</b></div><span class="pin"></span><span class="num">7</span></div>
@@ -514,7 +514,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
     </div>
     <div class="nVisual rv">
       <div class="sysPrompt" aria-hidden="true">
-        <div class="app"><svg viewBox="16 14 70 66"><use href="#car"/></svg><b lang="bg">Моят автомобил</b><b lang="en">My Car</b></div>
+        <div class="app"><svg viewBox="0 0 70 66"><use href="#car"/></svg><b lang="bg">Моят автомобил</b><b lang="en">My Car</b></div>
         <p lang="bg">Да се разреши ли на „Моят автомобил“ да ви изпраща известия?</p>
         <p lang="en">Allow “My Car” to send you notifications?</p>
         <div class="btns"><span lang="bg">Не разрешавай</span><span lang="en">Don’t allow</span><span class="yes" lang="bg">Разреши</span><span class="yes" lang="en">Allow</span></div>
@@ -741,7 +741,7 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
           <a class="badge" href="https://apps.apple.com/bg/app/id6827665344" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span><small lang="bg">Изтегли от</small><small lang="en">Download on the</small><b>App Store</b></span></a>
         </div>
       </div>
-      <svg class="mascotBig" viewBox="16 14 70 66" aria-hidden="true"><use href="#car"/></svg>
+      <img class="appIcon" src="img/icon-512.png" width="512" height="512" loading="lazy" alt="Иконата на приложението „Моят автомобил“">
     </div>
   </div>
 </div>
