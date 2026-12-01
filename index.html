@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Моят автомобил — приложение за колата с напомняне за гражданска, винетка и преглед</title>
-<meta name="description" content="„Моят автомобил“ е приложение за колата с напомняне 30, 15, 7 и 1 ден преди да изтекат гражданската, винетката, прегледът и каското. Без регистрация, за Android и iPhone. Разработчик: PARKBOOK („Паркбоок“ ЕООД), Бургас.">
-<meta name="theme-color" content="#111316">
+<!-- Нов дизайн (01.12.2026, клон redesign-2026-12): правилата са в Car-tracker-app/.claude/skills/websites. Заглавие ≤ 60 и описание ≤ 155 знака. -->
+<title>Моят автомобил — напомняне за ГО, винетка и преглед</title>
+<meta name="description" content="Напомня ти 30, 15, 7 и 1 ден преди да изтекат гражданската, винетката, прегледът и каското. Без регистрация. За Android и iPhone.">
+<meta name="theme-color" content="#0d0f12">
 <meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
-<meta property="og:title" content="Моят автомобил — приложение за колата с напомняне за гражданска, винетка и преглед">
+<meta property="og:title" content="Моят автомобил — напомняне за ГО, винетка и преглед">
 <meta property="og:description" content="Напомня ти за гражданската, винетката, прегледа и каското — 30, 15, 7 и 1 ден преди да изтекат. Без регистрация. За Android и iPhone.">
 <meta property="og:image" content="https://parkbook.bg/img/share.png">
 <meta property="og:url" content="https://parkbook.bg/">
@@ -21,220 +22,291 @@
 <link rel="icon" type="image/svg+xml" href="img/mark.svg">
 <link rel="icon" type="image/png" sizes="512x512" href="img/mark-512.png">
 <link rel="apple-touch-icon" href="img/mark-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;800&display=swap">
 <style>
-/* Цветовете са от логото на PARKBOOK (черно + неоново зелено). Без външни шрифтове, бисквитки и следене. */
-:root{ --bg:#111316; --panel:#191c21; --panel2:#20242a; --line:#2a2e35; --ink:#edeef0; --muted:#8b93a1; --accent:#C6F432; --green:#5cc27f; }
-*{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
-html[data-l="bg"] [lang="en"], html[data-l="en"] [lang="bg"]{display:none;}
-a{color:var(--accent);}
-/* Телефонът сам прави сини линкове от числа (ЕИК), адреси и дати — изключено с format-detection, а ако все пак ги направи, взимат цвета на текста */
-a[x-apple-data-detectors], a[href^="tel:"], a[href^="sms:"]{color:inherit !important; text-decoration:none !important; font:inherit !important;}
-img{max-width:100%; height:auto; display:block;}
-.wrap{max-width:1040px; margin:0 auto; padding:0 20px;}
+/* Цветовете са от логото на PARKBOOK (черно + неоново зелено). Шрифтове: Unbounded (заглавия) + Manrope (текст), с кирилица.
+   Без бисквитки и следене. Неоновото е само за главните бутони и акценти. */
+:root{
+  --bg:#0d0f12; --bg2:#121519; --panel:#171a1f; --panel2:#1d2026; --line:#272b32; --ink:#eef0f2; --soft:#c3c8d0; --muted:#8d95a3;
+  --neon:#C6F432; --amber:#e8a33d; --red:#ff5b4f; --yellow:#f6c64a; --orange:#ff9a4a; --green:#5cc27f;
+  --display:"Unbounded", system-ui, sans-serif; --text:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:90px}
+/* -webkit-locale: класическите форми на буквите („т“, „д“) — по-лесни за четене от българските печатни форми на шрифта */
+body, body [lang]{-webkit-locale:"en"}
+body{margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 var(--text); -webkit-font-smoothing:antialiased}
+html[data-l="bg"] [lang="en"], html[data-l="en"] [lang="bg"]{display:none !important}
+img{max-width:100%; height:auto; display:block}
+a{color:var(--neon)}
+a[x-apple-data-detectors], a[href^="tel:"], a[href^="sms:"]{color:inherit !important; text-decoration:none !important}
+.wrap{max-width:1240px; margin:0 auto; padding-left:max(20px, env(safe-area-inset-left, 0px)); padding-right:max(20px, env(safe-area-inset-right, 0px))}
+@media (min-width:900px){ .wrap{padding-left:32px; padding-right:32px} }
+h1,h2,h3{font-family:var(--display); letter-spacing:-.02em; text-wrap:balance; margin:0}
+p{text-wrap:pretty}
+:focus-visible{outline:2px solid var(--neon); outline-offset:3px; border-radius:6px}
+.skip{position:absolute; left:-999px; top:8px; background:var(--neon); color:#111; padding:10px 14px; border-radius:10px; font-weight:800; z-index:50}
+.skip:focus{left:12px}
+.label{display:block; font-weight:700; font-size:14px; color:var(--neon); margin-bottom:16px}
+section{padding:clamp(72px, 10vw, 128px) 0}
 
-header{position:sticky; top:0; z-index:5; background:rgba(17,19,22,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
-.bar{display:flex; align-items:center; gap:16px; height:60px;}
-.brand{display:flex; align-items:center;}
-.brand img{height:40px; width:auto; margin-left:-8px;}
-nav{margin-left:auto; display:flex; gap:20px;}
-nav a{color:var(--muted); text-decoration:none; font-size:.92rem;}
-nav a:hover{color:var(--ink);}
-.lang{display:flex; gap:4px;}
-.lang button{background:none; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 11px; font:inherit; font-size:.8rem; font-weight:600; cursor:pointer;}
-.lang button[aria-pressed="true"]{border-color:var(--accent); color:var(--accent);}
-
-.hero{padding:72px 0 56px; background:radial-gradient(900px 420px at 80% -10%, rgba(198,244,50,.10), transparent 70%);}
-.hero .wrap{display:grid; grid-template-columns:1.25fr .75fr; gap:40px; align-items:center;}
-.eyebrow{color:var(--accent); font-weight:700; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; margin:0 0 12px;}
-h1{font-size:clamp(2rem,5vw,3.2rem); line-height:1.1; margin:0 0 16px; letter-spacing:-.02em;}
-h1 em{font-style:normal; color:var(--accent);}
-.lead{font-size:1.12rem; color:#c5c9d1; max-width:34em; margin:0 0 26px;}
-.cta{display:flex; flex-wrap:wrap; gap:12px;}
-.btn{display:inline-block; padding:12px 20px; border-radius:999px; font-weight:700; text-decoration:none; font-size:.95rem;}
-.btn.primary{background:var(--accent); color:#111316;}
-.btn.ghost{border:1px solid var(--line); color:var(--ink);}
-.appicon{width:min(260px,70%); margin:0 auto; border-radius:22%; box-shadow:0 30px 60px rgba(0,0,0,.5);}
-/* Бутоните към магазините още на първия екран (28.11.2026) + оценката от Google Play */
-.stores{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 16px;}
-.store{display:flex; flex-direction:column; justify-content:center; min-width:168px; padding:9px 20px 10px; border-radius:14px; background:var(--accent); color:#111316; text-decoration:none; line-height:1.15; transition:transform .15s;}
-.store:hover{transform:translateY(-2px);}
-.store.ios{background:var(--ink);}
-.store small{font-size:.74rem; font-weight:600; opacity:.75;}
-.store b{font-size:1.1rem; font-weight:800; letter-spacing:-.01em;}
-.rating{display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 8px; color:var(--ink); text-decoration:none; font-weight:700; font-size:.95rem;}
-.rating .st{color:#e8a33d; letter-spacing:1px;}
-.revs{list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px; max-width:34em;}
-.revs li{color:#c5c9d1; font-size:.92rem; font-style:italic; line-height:1.45;}
-.revs li span{font-style:normal; color:var(--muted);}
-.by{color:var(--muted); font-size:.85rem; margin:14px 0 0;}
-/* Навигация за телефон: ред под логото (менюто горе се крие под 820 px) */
-.mnav{display:none;}
-/* Чести въпроси */
-.faq{display:grid; gap:10px; max-width:820px;}
-.faq details{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:0 18px;}
-.faq summary{cursor:pointer; list-style:none; padding:14px 30px 14px 0; font-weight:700; position:relative;}
-.faq summary::-webkit-details-marker{display:none;}
-.faq summary::after{content:"+"; position:absolute; right:0; top:11px; color:var(--accent); font-size:1.25rem; font-weight:800;}
-.faq details[open] summary::after{content:"–";}
-.faq details p{margin:0 0 14px; color:#c5c9d1; font-size:.95rem;}
-
-section{padding:56px 0;}
-/* Подкрепи (21.11.2026): три нива, талисманът говори */
-#support .say{display:flex; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:10px 18px 10px 12px; width:max-content; max-width:100%; margin:0 0 26px;}
-#support .say .face{width:44px; height:44px; flex:none; border-radius:50%; background:#e8a33d; display:grid; place-items:center; font-size:1.3rem;}
-#support .say p{margin:0; font-size:.98rem; color:#dfe3ea;}
-.tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; align-items:stretch;}
-.tier{position:relative; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:22px 20px 20px; display:flex; flex-direction:column; transition:transform .15s, border-color .15s;}
-.tier:hover{transform:translateY(-3px); border-color:#3a4150;}
-.tier.gold{border-color:rgba(198,244,50,.55); background:linear-gradient(180deg, rgba(198,244,50,.08), var(--panel) 60%);}
-.tier .lvl{font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:700;}
-.tier .big{font-size:2rem; line-height:1; margin:10px 0 6px;}
-.tier h3{margin:0 0 6px; font-size:1.08rem;}
-.tier .cost{color:var(--accent); font-weight:800; font-size:.95rem; margin-bottom:8px;}
-.tier p{margin:0 0 16px; color:var(--muted); font-size:.93rem; flex:1;}
-.tier .acts{display:flex; flex-wrap:wrap; gap:8px;}
-.tier .acts a, .tier .acts button{display:inline-block; padding:10px 14px; border-radius:999px; font:inherit; font-size:.88rem; font-weight:700; text-decoration:none; cursor:pointer; border:1px solid var(--line); color:var(--ink); background:transparent;}
-.tier.gold .acts a.main{background:var(--accent); color:#111316; border-color:var(--accent);}
-.tier .tag{position:absolute; top:-11px; right:16px; background:var(--accent); color:#111316; font-size:.72rem; font-weight:800; padding:3px 10px; border-radius:999px; letter-spacing:.04em;}
-.tier .react{min-height:1.4em; margin-top:12px; font-size:.86rem; color:#c9cfd8; font-style:italic; opacity:0; transition:opacity .2s;}
-.tier:hover .react, .tier:focus-within .react{opacity:1;}
-#support .fine{margin:18px 0 0; color:var(--muted); font-size:.85rem;}
-@media (max-width:760px){ .tiers{grid-template-columns:1fr;} .tier .react{opacity:1;} }
-section.alt{background:#15181c; border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
-h2{font-size:clamp(1.5rem,3.2vw,2rem); line-height:1.2; margin:0 0 10px; letter-spacing:-.02em; font-weight:800;}
-/* Заглавията в стила на логото: бял плътен текст + неоново зелена точка накрая („parkbook.“) */
-h1{font-weight:800; letter-spacing:-.03em;}
-h2.dot::after{content:"."; color:var(--accent);}
-.card h3{letter-spacing:-.01em;}
-.sub{color:var(--muted); max-width:42em; margin:0 0 30px;}
-.playBtn{display:inline-block; background:var(--accent); color:#0b0d10; border-radius:999px; padding:10px 20px; font-weight:800; text-decoration:none; margin-bottom:14px;}
-.playBtn[hidden], .badge[hidden]{display:none;}
-.playBtn + .playBtn{margin-left:10px;}
-.badge{display:inline-block; background:rgba(198,244,50,.12); color:var(--accent); border-radius:999px; padding:4px 12px; font-size:.8rem; font-weight:700; margin-bottom:14px;}
-
-.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
-.card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px;}
-.card .ico{font-size:1.5rem; line-height:1;}
-.card h3{margin:10px 0 4px; font-size:1.02rem;}
-.card p{margin:0; color:var(--muted); font-size:.93rem;}
-
-.shots{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px;}
-.shots img{border-radius:18px; border:1px solid var(--line);}
-
-.price{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:28px; padding:16px 18px; background:var(--panel); border:1px solid var(--line); border-radius:16px; font-size:.95rem;}
-.price b{color:var(--accent);}
-
-.two{display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:start;}
-dl{margin:0; background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:6px 18px;}
-dl div{display:grid; grid-template-columns:42% 58%; gap:10px; padding:11px 0; border-bottom:1px solid var(--line);}
-dl div:last-child{border-bottom:0;}
-dt{color:var(--muted); font-size:.9rem;}
-dd{margin:0; font-size:.95rem;}
-ul.plain{list-style:none; padding:0; margin:0;}
-ul.plain li{padding:10px 0 10px 26px; position:relative; border-bottom:1px solid var(--line);}
-ul.plain li:last-child{border-bottom:0;}
-ul.plain li::before{content:""; position:absolute; left:4px; top:19px; width:8px; height:8px; border-radius:50%; background:var(--accent);}
-
-.contact{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:30px 24px; text-align:center;}
-.contact a.mail{font-size:clamp(1.2rem,3.4vw,1.7rem); font-weight:800; text-decoration:none;}
-.contact p{color:var(--muted); margin:8px 0 0;}
-.contact p.partner{margin-top:18px; padding-top:16px; border-top:1px solid var(--line); color:var(--ink);}
-.contact p.partner a{font-weight:700; text-decoration:none;}
-.contact .chat{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
-.contact .chat a{display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border:1px solid var(--line); border-radius:999px; color:var(--ink); text-decoration:none; font-weight:700; font-size:.95rem;}
-.contact .chat a:hover{border-color:var(--accent);}
-
-footer{padding:28px 0 44px; color:var(--muted); font-size:.86rem;}
-footer .wrap{display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:space-between;}
-footer a{color:var(--muted);}
-/* Данните на фирмата в прозорец */
-.coLink{background:none; border:0; padding:0; font:inherit; color:var(--ink); cursor:pointer; text-decoration:underline dotted; text-underline-offset:3px;}
-.coLink:hover{color:var(--accent);}
-.companyDlg{width:min(860px, calc(100vw - 32px)); max-height:calc(100vh - 40px); overflow:auto; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:20px; padding:30px 26px 24px; box-shadow:0 30px 80px rgba(0,0,0,.6);}
-.companyDlg::backdrop{background:rgba(8,9,11,.72); backdrop-filter:blur(3px);}
-.companyDlg .two{margin:0;}
-.dlgClose{position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--panel2); color:var(--ink); font-size:1rem; cursor:pointer;}
-.dlgClose:hover{border-color:var(--accent); color:var(--accent);}
-
-/* Живият талисман — същата кола като в приложението „Моят автомобил“ */
-.mascotBox{position:relative; justify-self:center; width:min(300px,80%);}
-.mascot{display:block; width:100%; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent;}
-.mascot svg{width:100%; height:auto; overflow:visible; display:block;}
-.mascot .car{transform-box:fill-box; transform-origin:50% 100%; animation:mBreathe 3.2s ease-in-out infinite;}
-.mascot .lid{transform-box:fill-box; transform-origin:center top; transform:scaleY(0);}
-.mascot.blink .lid{animation:mBlink .18s ease-in-out;}
-.mascot .smileBig{opacity:0;}
-.mascot.joy .smile{opacity:0;} .mascot.joy .smileBig{opacity:1;}
-.mascot.jump .car{animation:mJump .55s cubic-bezier(.3,1.6,.5,1);}
-@keyframes mBreathe{0%,100%{transform:translateY(0) scaleY(1);} 50%{transform:translateY(-2px) scaleY(1.015);}}
-@keyframes mBlink{0%,100%{transform:scaleY(0);} 50%{transform:scaleY(1);}}
-@keyframes mJump{0%{transform:translateY(0);} 35%{transform:translateY(-9px) scale(1.04,.96);} 70%{transform:translateY(1px) scale(.98,1.02);} 100%{transform:translateY(0);}}
-.bubble{position:absolute; left:50%; bottom:calc(100% - 14px); transform:translate(-50%,6px); width:max-content; max-width:min(300px,86vw); background:#f3f1ec; color:#111316; font-weight:600; font-size:.95rem; line-height:1.35; padding:10px 14px; border-radius:16px; box-shadow:0 12px 30px rgba(0,0,0,.4); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s; text-align:center;}
-.bubble::after{content:""; position:absolute; left:50%; top:100%; margin-left:-8px; border:8px solid transparent; border-top-color:#f3f1ec;}
-.bubble.on{opacity:1; transform:translate(-50%,0);}
-
-/* „Виж го в действие“ — рекламните видеа във въртележка */
-#action{padding:48px 0 40px;}
-.reel{position:relative;}
-.track{display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding:6px 2px 14px; scrollbar-width:none;}
-.track::-webkit-scrollbar{display:none;}
-.clip{flex:0 0 calc((100% - 36px)/3); scroll-snap-align:start; margin:0;}
-.phoneFrame{aspect-ratio:9/16; border-radius:34px; background:#0b0d10; padding:8px; box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 0 1px var(--line);}
-.phoneFrame video{width:100%; height:100%; display:block; border-radius:27px; object-fit:cover; background:#111316;}
-.clip figcaption{color:var(--muted); font-size:.9rem; text-align:center; margin-top:10px;}
-.reelBtn{position:absolute; top:42%; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:rgba(25,28,33,.9); color:var(--ink); font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center;}
-.reelBtn.prev{left:-14px;} .reelBtn.next{right:-14px;}
-.reelBtn[disabled]{opacity:.3; cursor:default;}
-.note{color:var(--muted); font-size:.82rem; margin:6px 0 0;}
-
-@media (prefers-reduced-motion: reduce){
-  .mascot .car, .mascot.jump .car, .mascot.blink .lid{animation:none !important;}
-  .bubble{display:none;}
-  .track{scroll-behavior:auto;}
+/* ===== Горе ===== */
+header{position:sticky; top:0; z-index:20; background:rgba(13,15,18,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-bottom:1px solid rgba(39,43,50,.7)}
+.bar{display:flex; align-items:center; gap:24px; height:72px}
+.brand{display:flex; align-items:center}
+.brand img{height:34px; width:auto; margin-left:-6px}
+.bar nav{display:flex; gap:24px; margin-left:auto; font-weight:600; font-size:15px}
+.bar nav a{color:var(--muted); text-decoration:none; transition:color .2s var(--ease)}
+.bar nav a:hover{color:var(--ink)}
+.lang{display:flex; gap:4px}
+.lang button{background:none; color:var(--muted); border:1px solid var(--line); border-radius:10px; min-width:44px; height:36px; font:700 13px var(--text); cursor:pointer}
+.lang button[aria-pressed="true"]{border-color:var(--neon); color:var(--neon)}
+.mnav{display:none}
+@media (max-width:980px){
+  .bar nav{display:none} .lang{margin-left:auto}
+  .mnav{display:block; border-top:1px solid var(--line)}
+  .mnav .wrap{display:flex; gap:20px; overflow-x:auto; height:44px; align-items:center; scrollbar-width:none}
+  .mnav .wrap::-webkit-scrollbar{display:none}
+  .mnav a{color:var(--soft); text-decoration:none; font-size:14px; font-weight:700; white-space:nowrap}
+  html{scroll-padding-top:130px}
 }
 
-@media (max-width:820px){
-  /* Талисманът е под бутоните, за да се виждат магазините без превъртане; балончето има място отгоре */
-  .mascotBox{width:160px; justify-self:center; margin-top:72px;}
-  .bubble{font-size:.88rem;}
-  .clip{flex-basis:76%; scroll-snap-align:center;}
-  .reelBtn{display:none;}
-  nav{display:none;} .lang{margin-left:auto;}
-  .mnav{display:block; border-top:1px solid var(--line);}
-  .mnav .wrap{display:flex; justify-content:space-between; align-items:center; gap:12px; height:40px;}
-  .mnav a{color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; white-space:nowrap;}
-  .mnav a:hover{color:var(--ink);}
-  html{scroll-padding-top:104px;}
-  .hero{padding:26px 0 36px;}
-  .hero .wrap{grid-template-columns:1fr; gap:0;}
-  h1{font-size:1.85rem;}
-  .lead{font-size:1.02rem; margin-bottom:18px;}
-  .store{flex:1 1 0; min-width:0; padding:9px 14px 10px;}
-  .grid{grid-template-columns:1fr 1fr;}
-  .two{grid-template-columns:1fr;}
-  .shots{grid-template-columns:repeat(3,72%); overflow-x:auto; padding-bottom:8px; scroll-snap-type:x mandatory;}
-  .shots img{scroll-snap-align:center;}
-  section{padding:40px 0;}
+/* ===== Бутони към магазините ===== */
+.badges{display:flex; gap:12px; flex-wrap:wrap}
+.badge{display:inline-flex; align-items:center; gap:12px; background:#000; color:#fff; border:1px solid #3a3f47; border-radius:12px; padding:10px 18px 10px 14px; min-width:178px; min-height:56px; text-decoration:none; transition:transform .2s var(--ease), border-color .2s var(--ease)}
+.badge:hover{transform:translateY(-2px); border-color:#5a606a}
+.badge:active{transform:scale(.97)}
+.badge svg{width:26px; height:26px; flex:none}
+.badge small{display:block; font-size:11px; color:#b9bec7; line-height:1.1}
+.badge b{display:block; font-size:19px; line-height:1.15; font-weight:700}
+
+/* ===== Начален екран ===== */
+.hero{position:relative; padding:44px 0 110px; overflow:hidden}
+.hero::after{content:""; position:absolute; right:-12%; top:-25%; width:900px; height:900px; border-radius:50%; background:radial-gradient(circle, rgba(198,244,50,.15), rgba(198,244,50,0) 62%); pointer-events:none}
+.heroGrid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center; position:relative; z-index:2}
+.kicker{display:inline-flex; align-items:center; gap:10px; font-weight:700; font-size:14px; color:var(--muted); margin-bottom:24px}
+.kicker i{width:8px; height:8px; border-radius:50%; background:var(--neon); box-shadow:0 0 12px var(--neon)}
+.hero h1{font-size:clamp(40px, 5.4vw, 80px); line-height:1.03; font-weight:800}
+.hero h1 em{font-style:normal; color:var(--neon)}
+.lead{font-size:clamp(17px, 1.5vw, 20px); color:var(--soft); max-width:31em; margin:26px 0 32px}
+.proof{display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px; margin-top:28px; color:var(--muted); font-size:15px}
+.proof a{color:inherit; text-decoration:none}
+.proof .st{color:var(--amber); letter-spacing:2px; font-size:17px}
+.proof b{color:var(--ink)}
+.proof .sep{width:1px; height:18px; background:var(--line)}
+.revs{list-style:none; margin:14px 0 0; padding:0; display:grid; gap:4px; color:var(--muted); font-size:14px}
+.revs li span{color:#6f7682}
+
+.stage{position:relative; height:640px; perspective:1600px}
+.phone{position:absolute; left:50%; top:8px; width:300px; transform:translateX(-50%) rotateY(-16deg) rotateX(6deg) rotateZ(2deg); border-radius:46px; padding:12px; background:linear-gradient(145deg,#2b2f36,#0f1114); box-shadow:0 60px 120px rgba(0,0,0,.65), 0 0 0 1px #3a3f47 inset, 0 0 80px rgba(198,244,50,.12); transition:transform .4s var(--ease)}
+.phone img{border-radius:36px; width:100%}
+.chip{position:absolute; display:flex; align-items:center; gap:12px; background:rgba(23,26,31,.9); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:16px; padding:12px 16px; box-shadow:0 20px 40px rgba(0,0,0,.45); font-weight:700; font-size:15px; white-space:nowrap}
+.chip small{display:block; font-weight:600; color:var(--muted); font-size:12px}
+.chip .l{width:10px; height:38px; border-radius:6px}
+.c1{left:0; top:118px} .c1 .l{background:var(--red); box-shadow:0 0 14px var(--red)}
+.c2{right:-6px; top:258px} .c2 .l{background:var(--yellow); box-shadow:0 0 14px var(--yellow)}
+.c3{left:18px; top:418px} .c3 .l{background:var(--green); box-shadow:0 0 14px var(--green)}
+
+/* Живият талисман — същата кола като в приложението */
+.mascotBox{position:absolute; right:10px; bottom:-14px; width:170px}
+.mascot{display:block; width:100%; background:none; border:0; padding:0; cursor:pointer; -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.mascot svg{width:100%; height:auto; overflow:visible; display:block}
+.mascot .car{transform-box:fill-box; transform-origin:50% 100%; animation:mBreathe 3.2s ease-in-out infinite}
+.mascot .lid{transform-box:fill-box; transform-origin:center top; transform:scaleY(0)}
+.mascot.blink .lid{animation:mBlink .18s ease-in-out}
+.mascot .smileBig{opacity:0}
+.mascot.joy .smile{opacity:0} .mascot.joy .smileBig{opacity:1}
+.mascot.jump .car{animation:mJump .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mBreathe{0%,100%{transform:translateY(0) scaleY(1)} 50%{transform:translateY(-2px) scaleY(1.015)}}
+@keyframes mBlink{0%,100%{transform:scaleY(0)} 50%{transform:scaleY(1)}}
+@keyframes mJump{0%{transform:translateY(0)} 35%{transform:translateY(-9px) scale(1.04,.96)} 70%{transform:translateY(1px) scale(.98,1.02)} 100%{transform:translateY(0)}}
+.bubble{position:absolute; right:60%; bottom:88%; width:max-content; max-width:min(280px,70vw); background:var(--ink); color:#111316; font-weight:700; font-size:14px; line-height:1.35; padding:10px 14px; border-radius:14px 14px 4px 14px; box-shadow:0 12px 30px rgba(0,0,0,.4); opacity:0; transform:translateY(6px); pointer-events:none; transition:opacity .25s var(--ease), transform .25s var(--ease)}
+.bubble.on{opacity:1; transform:none}
+
+/* ===== Пътят на сроковете (отличителният елемент) ===== */
+.road{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden}
+.sectionHead{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; margin-bottom:64px}
+.sectionHead h2{font-size:clamp(30px, 3.6vw, 52px); line-height:1.07; font-weight:800}
+.sectionHead p{color:var(--soft); font-size:18px; margin:0; max-width:32em}
+.track{position:relative; height:250px; container-type:inline-size}
+.lane{position:absolute; left:0; right:0; top:150px; height:70px; border-radius:40px; background:linear-gradient(90deg, rgba(92,194,127,.16), rgba(246,198,74,.16) 55%, rgba(255,91,79,.22)); border:1px solid var(--line)}
+.lane::after{content:""; position:absolute; left:30px; right:30px; top:34px; border-top:2px dashed rgba(255,255,255,.18)}
+.stop{position:absolute; top:0; width:210px; transform:translateX(-50%)}
+.stop .card{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; box-shadow:0 16px 30px rgba(0,0,0,.35)}
+.stop .card small{display:block; color:var(--muted); font-weight:600; font-size:12px}
+.stop .card b{font-size:15px}
+.stop .pin{position:absolute; left:50%; top:96px; width:2px; height:60px; background:linear-gradient(var(--line), transparent)}
+.stop .num{position:absolute; left:50%; top:166px; transform:translateX(-50%); font-family:var(--display); font-weight:800; font-size:22px}
+.s1{left:12%} .s2{left:38%} .s3{left:63%} .s4{left:88%}
+.s1 .num{color:var(--green)} .s2 .num{color:var(--yellow)} .s3 .num{color:var(--orange)} .s4 .num{color:var(--red)}
+.roadCar{position:absolute; top:132px; left:0; width:110px; transform:translateX(18cqw); filter:drop-shadow(0 12px 18px rgba(0,0,0,.6))}
+.colors{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:44px; color:var(--soft); font-size:15px}
+.colors span{display:inline-flex; align-items:center; gap:10px}
+.colors i{width:12px; height:12px; border-radius:50%}
+
+/* ===== Видеата ===== */
+.videos .sectionHead{margin-bottom:48px}
+.vrow{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+.clip{margin:0}
+.phoneFrame{aspect-ratio:9/16; border-radius:34px; background:#0b0d10; padding:8px; box-shadow:0 24px 60px rgba(0,0,0,.5), 0 0 0 1px var(--line)}
+.phoneFrame video{width:100%; height:100%; display:block; border-radius:27px; object-fit:cover; background:#111316; cursor:pointer}
+.clip figcaption{color:var(--soft); font-weight:600; font-size:15px; margin-top:12px}
+.more{color:var(--muted); font-size:14px; margin-top:22px}
+
+/* ===== Плочки с функциите ===== */
+.bento{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.grid{display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:minmax(190px,auto); gap:18px}
+.tile{background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:28px; position:relative; overflow:hidden}
+.tile h3{font-size:22px; line-height:1.18; font-weight:600; margin-bottom:10px}
+.tile p{margin:0; color:var(--muted); font-size:16px}
+.tile .ic{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:rgba(198,244,50,.1); margin-bottom:18px}
+.icon{width:24px; height:24px; stroke:var(--neon); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.t1{grid-column:span 3; grid-row:span 2; background:linear-gradient(160deg,#1b2214,var(--panel) 60%); padding-bottom:150px}
+.t2,.t3{grid-column:span 3}
+.t4,.t5{grid-column:span 2}
+.t6{grid-column:span 2; display:grid; place-items:center; text-align:center}
+.t1 .notes{position:absolute; left:28px; right:28px; bottom:26px; display:grid; gap:10px}
+.note{display:flex; gap:12px; align-items:center; background:#0f1215; border:1px solid var(--line); border-radius:14px; padding:12px 14px}
+.note .ni{width:34px; height:34px; border-radius:10px; background:var(--amber); display:grid; place-items:center; flex:none}
+.note .ni svg{width:18px; height:18px; stroke:#111; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.note b{display:block; font-size:14px} .note span{color:var(--muted); font-size:13px}
+.big{font-family:var(--display); font-weight:800; font-size:64px; line-height:1; color:var(--neon)}
+.shotsRow{display:flex; gap:16px; margin-top:22px; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory}
+.shotsRow img{width:210px; flex:none; border-radius:22px; border:1px solid var(--line); scroll-snap-align:start}
+
+/* ===== Цени ===== */
+.plans{display:grid; grid-template-columns:1fr 1.15fr; border:1px solid var(--line); border-radius:28px; overflow:hidden}
+.plan{padding:clamp(28px,4vw,44px)}
+.plan h3{font-size:24px; font-weight:600}
+.amt{font-family:var(--display); font-weight:800; font-size:clamp(38px,4vw,48px); margin:14px 0 4px}
+.amt small{font-family:var(--text); font-size:16px; color:var(--muted); font-weight:600}
+.plan ul{list-style:none; padding:0; margin:22px 0 0; display:grid; gap:12px}
+.plan li{display:flex; gap:12px; align-items:flex-start; color:var(--soft)}
+.plan li svg{width:20px; height:20px; flex:none; margin-top:3px}
+.free{background:var(--panel)}
+.prem{background:linear-gradient(160deg,#1f2716,#14180f); border-left:1px solid rgba(198,244,50,.35); position:relative}
+.prem .tag{position:absolute; top:26px; right:26px; font-weight:800; font-size:12px; color:#111; background:var(--neon); border-radius:8px; padding:5px 10px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:0 22px; border-radius:12px; font-weight:800; text-decoration:none; transition:transform .2s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--neon); color:#111}
+.btn.ghost{border:1px solid var(--line); color:var(--ink)}
+.prem .acts{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+.extra{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:18px}
+.extra div{background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:22px 24px; color:var(--soft); font-size:15px}
+.extra b{color:var(--ink)}
+.fine{color:var(--muted); font-size:14px; margin:18px 0 0; max-width:60em}
+
+/* ===== Подкрепи ===== */
+.support{background:var(--bg2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.helpGrid{display:grid; grid-template-columns:1fr 1fr 1.2fr; gap:18px}
+.help{background:var(--panel); border:1px solid var(--line); border-radius:22px; padding:26px; display:flex; flex-direction:column; gap:10px}
+.help h3{font-size:20px; font-weight:600}
+.help .cost{color:var(--neon); font-weight:700; font-size:14px}
+.help p{margin:0; color:var(--muted); font-size:15px}
+.help .react{color:var(--soft); font-style:italic; font-size:14px; margin-top:auto}
+.help .acts{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+.help .acts a, .help .acts button{display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:12px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); font:700 14px var(--text); text-decoration:none; cursor:pointer}
+.help.gold{background:linear-gradient(160deg,#1f2716,#14180f); border-color:rgba(198,244,50,.35)}
+.help.gold .acts a.main{background:var(--neon); color:#111; border-color:var(--neon)}
+
+/* ===== Въпроси ===== */
+.faqGrid{display:grid; grid-template-columns:.8fr 1.2fr; gap:40px}
+.faq{display:grid; gap:10px}
+.faq details{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:0 20px}
+.faq summary{cursor:pointer; list-style:none; padding:17px 34px 17px 0; font-weight:700; position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+"; position:absolute; right:0; top:13px; color:var(--neon); font-size:1.3rem; font-weight:800}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px; color:var(--soft)}
+
+/* ===== Финал и контакт ===== */
+.final{padding:0 0 clamp(72px,8vw,110px)}
+.finalBox{position:relative; border-radius:32px; padding:clamp(40px,6vw,70px) clamp(26px,5vw,60px); background:var(--neon); color:#111; overflow:hidden; display:grid; grid-template-columns:1.3fr .7fr; align-items:center; gap:20px}
+.finalBox h2{font-size:clamp(32px,4vw,56px); line-height:1.05; font-weight:800}
+.finalBox p{font-size:19px; margin:16px 0 26px; font-weight:600; max-width:28em}
+.finalBox .badge{background:#111; border-color:#111}
+.finalBox .mascotBig{width:min(300px,100%); justify-self:end; transform:rotate(-6deg); filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+.contact{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start}
+.contact h2{font-size:clamp(28px,3vw,42px); line-height:1.1; font-weight:800}
+.contact .mail{display:inline-block; font-family:var(--display); font-weight:600; font-size:clamp(20px,2.2vw,28px); color:var(--neon); text-decoration:none; margin:18px 0 6px}
+.contact p{color:var(--soft); margin:6px 0}
+.chat{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+.chat a{display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 18px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--ink); text-decoration:none; font-weight:700}
+.chat svg{width:18px; height:18px; stroke:var(--neon); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.partnerBox{background:var(--panel); border:1px solid var(--line); border-radius:24px; padding:28px}
+.partnerBox h3{font-size:22px; font-weight:600; margin-bottom:10px}
+.partnerBox p{color:var(--muted); margin:0 0 18px}
+
+/* ===== Данни за фирмата (прозорец) ===== */
+.companyDlg{max-width:min(860px,94vw); width:100%; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:24px; padding:34px; box-shadow:0 40px 80px rgba(0,0,0,.6)}
+.companyDlg::backdrop{background:rgba(0,0,0,.6); backdrop-filter:blur(3px)}
+.companyDlg h2{font-size:26px; margin-bottom:10px}
+.companyDlg .two{display:grid; grid-template-columns:1fr 1.2fr; gap:30px}
+.companyDlg ul{padding-left:18px; color:var(--soft)}
+.companyDlg p{color:var(--soft)}
+.companyDlg dl{margin:0; display:grid; gap:10px}
+.companyDlg dl div{display:grid; grid-template-columns:150px 1fr; gap:12px; border-bottom:1px solid var(--line); padding-bottom:8px}
+.companyDlg dt{color:var(--muted); font-size:14px} .companyDlg dd{margin:0}
+.dlgClose{position:absolute; top:14px; right:14px; width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--panel2); color:var(--ink); font-size:18px; cursor:pointer}
+
+/* ===== Долу ===== */
+footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted); font-size:14px}
+.fgrid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:30px}
+.fgrid h4{color:var(--ink); font-size:14px; margin:0 0 12px}
+.fgrid ul{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+.fgrid a{color:var(--muted); text-decoration:none} .fgrid a:hover{color:var(--ink)}
+.coLink{background:none; border:0; padding:0; color:var(--ink); font:inherit; text-decoration:underline; text-underline-offset:3px; cursor:pointer}
+.logoParkWrap{text-align:center}
+.logoPark{width:min(380px,70vw); aspect-ratio:16/9; display:block; margin:0 auto -20px; opacity:0; transition:opacity .4s}
+.logoPark.on{opacity:1}
+
+/* ===== Плавно появяване при скрол (само CSS; без JS и без „намалено движение“ — всичко се вижда веднага) ===== */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .rv{animation:rise linear both; animation-timeline:view(); animation-range:entry 0% cover 22%}
+    .roadCar{animation:drive linear both; animation-timeline:view(); animation-range:cover 10% cover 70%}
+  }
 }
-@media (max-width:520px){ .grid{grid-template-columns:1fr;} dl div{grid-template-columns:1fr; gap:2px;} }
+@keyframes rise{from{opacity:0; transform:translateY(28px)}}
+@keyframes drive{from{transform:translateX(2cqw)} to{transform:translateX(calc(100cqw - 120px))}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mascot .car, .mascot.jump .car, .mascot.blink .lid{animation:none !important}
+  .bubble{display:none}
+}
+
+/* ===== Телефон ===== */
+@media (max-width:900px){
+  .heroGrid, .sectionHead, .plans, .finalBox, .faqGrid, .contact, .extra, .companyDlg .two{grid-template-columns:1fr}
+  .hero{padding:22px 0 56px}
+  .stage{height:560px; margin-top:10px}
+  .phone{width:250px}
+  .c1{left:0; top:70px} .c2{right:0; top:230px} .c3{left:0; top:380px}
+  .mascotBox{width:120px; right:0; bottom:-6px}
+  .sectionHead{gap:16px; margin-bottom:40px}
+  .track{height:auto; display:grid; gap:12px}
+  .lane, .roadCar, .stop .pin, .stop .num{display:none}
+  .stop{position:static; transform:none; width:auto}
+  .stop .card{border-left:4px solid var(--line)}
+  .s1 .card{border-left-color:var(--green)} .s2 .card{border-left-color:var(--yellow)} .s3 .card{border-left-color:var(--orange)} .s4 .card{border-left-color:var(--red)}
+  .vrow{grid-template-columns:repeat(3,76%); overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px}
+  .clip{scroll-snap-align:center}
+  .grid{grid-template-columns:1fr 1fr; grid-auto-rows:auto}
+  .t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 2; grid-row:auto}
+  .t1{min-height:400px}
+  .prem{border-left:0; border-top:1px solid rgba(198,244,50,.35)}
+  .helpGrid{grid-template-columns:1fr}
+  .finalBox .mascotBig{width:170px; justify-self:center}
+  .fgrid{grid-template-columns:1fr 1fr} .fgrid > div:first-child{grid-column:span 2}
+  .companyDlg{padding:26px 20px} .companyDlg dl div{grid-template-columns:1fr; gap:2px}
+}
+@media (max-width:420px){ .badge{flex:1 1 100%} .chip{font-size:14px; padding:10px 12px} }
 </style>
-<style>
-/* Анимирано лого (21.11.2026): „чертане“ в хедъра веднъж на сесия, „паркиране“ във футъра при скрол до края. Прозрачен WebM ~55 KB; Safari/iPhone виждат статичното лого. */
-.brand{position:relative;}
-.logoDraw{position:relative; display:none; width:222px; height:40px; overflow:hidden; margin-left:-8px;}
-.logoDraw video{position:absolute; left:-100px; top:-98px; width:421px; height:237px; pointer-events:none;}
-.brand.anim .logoDraw{display:block;}
-.brand.anim #brandImg{opacity:0; position:absolute; left:0; top:0;}
-.brand.anim.done #brandImg{opacity:1; position:static; transition:opacity .35s;}
-.brand.anim.done .logoDraw{display:none;}
-.logoParkWrap{text-align:center; padding-bottom:0 !important;}
-.logoPark{width:min(380px, 70vw); aspect-ratio:16/9; display:block; margin:0 auto -30px; opacity:0; transition:opacity .4s;}
-.logoPark.on{opacity:1;}
-@media (prefers-reduced-motion: reduce){ .logoParkWrap{display:none;} }
-</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://parkbook.bg/#org","name":"PARKBOOK","legalName":"„Паркбоок“ ЕООД","alternateName":"Parkbook Ltd.","url":"https://parkbook.bg/","logo":"https://parkbook.bg/img/mark-512.png","email":"support@parkbook.bg","telephone":"+359894900690","identifier":{"@type":"PropertyValue","propertyID":"ЕИК","value":"208335426"},"address":{"@type":"PostalAddress","addressLocality":"Бургас","addressCountry":"BG"},"sameAs":["https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil","https://apps.apple.com/bg/app/id6827665344"]},{"@type":"MobileApplication","name":"Моят автомобил – ГО и винетка","alternateName":"My Car – Insurance & Vignette","operatingSystem":"Android, iOS","applicationCategory":"UtilitiesApplication","inLanguage":["bg","en"],"description":"Напомня кога изтичат гражданската, винетката, прегледът и каското на колата — 30, 15, 7 и 1 ден преди срока.","image":"https://parkbook.bg/img/icon-512.png","publisher":{"@id":"https://parkbook.bg/#org"},"installUrl":"https://parkbook.bg/app/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://parkbook.bg/#org","name":"PARKBOOK","legalName":"„Паркбоок“ ЕООД","alternateName":"Parkbook Ltd.","url":"https://parkbook.bg/","logo":"https://parkbook.bg/img/mark-512.png","email":"support@parkbook.bg","telephone":"+359894900690","identifier":{"@type":"PropertyValue","propertyID":"ЕИК","value":"208335426"},"address":{"@type":"PostalAddress","addressLocality":"Бургас","addressCountry":"BG"},"sameAs":["https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil","https://apps.apple.com/bg/app/id6827665344"]},{"@type":"MobileApplication","name":"Моят автомобил – ГО и винетка","alternateName":"My Car – Insurance & Vignette","operatingSystem":"Android, iOS","applicationCategory":"UtilitiesApplication","inLanguage":["bg","en"],"description":"Напомня кога изтичат гражданската, винетката, прегледът и каското на колата — 30, 15, 7 и 1 ден преди срока.","image":"https://parkbook.bg/img/icon-512.png","publisher":{"@id":"https://parkbook.bg/#org"},"installUrl":"https://parkbook.bg/app/","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","ratingCount":"16","bestRating":"5","worstRating":"1"}}]}</script>
+<!-- Оценката е от публичната страница в Google Play (проверена на 28.11.2026: 5,0 от 16 оценки). Обновявай само с истински данни — и тук, и в .proof долу. -->
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"bg","mainEntity":[
 {"@type":"Question","name":"Трябва ли регистрация?","acceptedAnswer":{"@type":"Answer","text":"Не. Приложението работи без регистрация, без имейл и без ЕГН. Всичко, което въвеждаш, остава само на телефона ти."}},
 {"@type":"Question","name":"За Android ли е или за iPhone?","acceptedAnswer":{"@type":"Answer","text":"И за двата — „Моят автомобил“ се изтегля от Google Play и от App Store."}},
@@ -245,17 +317,44 @@ footer a{color:var(--muted);}
 ]}</script>
 </head>
 <body>
+<a class="skip" href="#main"><span lang="bg">Към съдържанието</span><span lang="en">Skip to content</span></a>
+
+<!-- Иконите (една линейна серия, без емоджита) и колата-талисман -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="car" viewBox="16 14 70 66">
+    <ellipse cx="50" cy="77" rx="28" ry="2.6" fill="#000" opacity=".3"/>
+    <path d="M31 46 L37 31 Q39 26 45 26 L55 26 Q61 26 63 31 L69 46 Z" fill="#e8a33d"/>
+    <path d="M37 44 L41.5 33 Q42.5 30.5 45.5 30.5 L54.5 30.5 Q57.5 30.5 58.5 33 L63 44 Z" fill="#3a4150"/>
+    <rect x="20" y="43" width="60" height="23" rx="9" fill="#e8a33d"/>
+    <rect x="24" y="63" width="11" height="13" rx="3.5" fill="#14171c"/><rect x="65" y="63" width="11" height="13" rx="3.5" fill="#14171c"/>
+    <rect x="23" y="46" width="54" height="17" rx="7" fill="#14171c"/>
+    <circle cx="32" cy="54" r="7.5" fill="#5cc27f" opacity=".25"/><circle cx="68" cy="54" r="7.5" fill="#5cc27f" opacity=".25"/>
+    <circle cx="32" cy="54" r="5.2" fill="#5cc27f"/><circle cx="30.4" cy="52.4" r="1.5" fill="#fff" opacity=".75"/>
+    <circle cx="68" cy="54" r="5.2" fill="#5cc27f"/><circle cx="66.4" cy="52.4" r="1.5" fill="#fff" opacity=".75"/>
+    <path d="M41 55.5 Q50 61 59 55.5 Q57 63.5 50 63.5 Q43 63.5 41 55.5 Z" fill="#e8a33d"/>
+  </symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="rgba(198,244,50,.15)"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#C6F432" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="no" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="rgba(255,255,255,.06)"/><path d="M8.5 12h7" stroke="#8d95a3" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="gplay" viewBox="0 0 24 24"><path d="M4 3.5l11 8.5-11 8.5z" fill="#34d399"/><path d="M4 3.5l9 8.5L4 20.5z" fill="#60a5fa" opacity=".85"/><path d="M15 12l4-2.5c1.2.7 1.2 2.3 0 3z" fill="#fbbf24"/></symbol>
+  <symbol id="apple" viewBox="0 0 24 24"><path fill="#fff" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.9-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.4-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.3z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16"/><path d="M3 21h13"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h5"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 12h2M10 12h4M16 12h2"/></symbol>
+  <symbol id="i-cars" viewBox="0 0 24 24"><path d="M5 17h-1a1 1 0 0 1-1-1v-3l2-5h9l2 5v3a1 1 0 0 1-1 1h-1"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="13.5" cy="17" r="1.5"/><path d="M17 9h2l2 4v3h-1"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L4 20l1.1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+</svg>
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" id="brandA">
-      <span class="logoDraw" aria-hidden="true"><video id="logoDraw" muted playsinline preload="auto"></video></span>
-      <img src="img/logo.png" width="1120" height="260" alt="parkbook" id="brandImg">
-    </a>
-    <nav>
-      <a href="#app"><span lang="bg">Приложението</span><span lang="en">The app</span></a>
-      <a href="#company"><span lang="bg">Фирмата</span><span lang="en">Company</span></a>
-      <a href="#support"><span lang="bg">Подкрепи</span><span lang="en">Support</span></a>
+    <a class="brand" href="#main"><img src="img/logo.png" width="1120" height="260" alt="parkbook" fetchpriority="high"></a>
+    <nav aria-label="Меню / Menu">
+      <a href="#how"><span lang="bg">Как работи</span><span lang="en">How it works</span></a>
+      <a href="#app"><span lang="bg">Функции</span><span lang="en">Features</span></a>
+      <a href="#price"><span lang="bg">Цени</span><span lang="en">Pricing</span></a>
+      <a href="#faq"><span lang="bg">Въпроси</span><span lang="en">FAQ</span></a>
       <a href="blog/"><span lang="bg">Блог</span><span lang="en">Blog</span></a>
       <a href="partneri/"><span lang="bg">За партньори</span><span lang="en">For partners</span></a>
       <a href="#contact"><span lang="bg">Контакт</span><span lang="en">Contact</span></a>
@@ -264,242 +363,353 @@ footer a{color:var(--muted);}
   </div>
   <nav class="mnav" aria-label="Меню / Menu">
     <div class="wrap">
-      <a href="app/"><span lang="bg">Приложението</span><span lang="en">The app</span></a>
+      <a href="#how"><span lang="bg">Как работи</span><span lang="en">How it works</span></a>
+      <a href="#app"><span lang="bg">Функции</span><span lang="en">Features</span></a>
+      <a href="#price"><span lang="bg">Цени</span><span lang="en">Pricing</span></a>
+      <a href="#faq"><span lang="bg">Въпроси</span><span lang="en">FAQ</span></a>
       <a href="blog/"><span lang="bg">Блог</span><span lang="en">Blog</span></a>
-      <a href="partneri/"><span lang="bg">За партньори</span><span lang="en">For partners</span></a>
+      <a href="partneri/"><span lang="bg">Партньори</span><span lang="en">Partners</span></a>
+      <a href="#contact"><span lang="bg">Контакт</span><span lang="en">Contact</span></a>
     </div>
   </nav>
 </header>
 
-<main id="top">
+<main id="main">
 
 <div class="hero">
-  <div class="wrap">
+  <div class="wrap heroGrid">
     <div>
-      <p class="eyebrow"><span lang="bg">„Моят автомобил“ · Android и iPhone</span><span lang="en">“My Car” · Android and iPhone</span></p>
-      <h1 lang="bg">Напомня ти за гражданската, винетката и прегледа — <em>преди да изтекат</em></h1>
-      <h1 lang="en">Reminds you about your insurance, vignette and inspection — <em>before they expire</em></h1>
-      <p class="lead" lang="bg">Всички срокове на колата на едно място и известие 30, 15, 7 и 1 ден преди края. Без регистрация — данните стоят само на телефона ти.</p>
-      <p class="lead" lang="en">All your car’s deadlines in one place and a notification 30, 15, 7 and 1 day before they run out. No sign-up — your data stays on your phone.</p>
-      <div class="stores">
-        <a class="store" href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener"><small lang="bg">Изтегли от</small><small lang="en">Get it on</small><b>Google Play</b></a>
-        <a class="store ios" href="https://apps.apple.com/bg/app/id6827665344" target="_blank" rel="noopener"><small lang="bg">Изтегли от</small><small lang="en">Download on the</small><b>App Store</b></a>
+      <div class="kicker"><i></i><span lang="bg">„Моят автомобил“ · Android и iPhone</span><span lang="en">“My Car” · Android and iPhone</span></div>
+      <h1 lang="bg">Помни сроковете на колата <em>вместо теб.</em></h1>
+      <h1 lang="en">Remembers your car’s deadlines <em>so you don’t have to.</em></h1>
+      <p class="lead" lang="bg">Гражданска, винетка, преглед и каско — известие 30, 15, 7 и 1 ден преди края. Без регистрация. Данните остават на телефона ти.</p>
+      <p class="lead" lang="en">Insurance, vignette, inspection and casco — a notification 30, 15, 7 and 1 day before they run out. No sign-up. Your data stays on your phone.</p>
+      <div class="badges">
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg><span><small lang="bg">Изтегли от</small><small lang="en">Get it on</small><b>Google Play</b></span></a>
+        <a class="badge" href="https://apps.apple.com/bg/app/id6827665344" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span><small lang="bg">Изтегли от</small><small lang="en">Download on the</small><b>App Store</b></span></a>
       </div>
-      <!-- Оценката и отзивите са от публичната страница в Google Play (проверени на 28.11.2026: 5,0 от 16 оценки). Обновявай само с истински данни. -->
-      <a class="rating" href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span><span lang="bg">5,0 в Google Play</span><span lang="en">5.0 on Google Play</span></a>
+      <div class="proof">
+        <a href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span> <b>5,0</b> <span lang="bg">· 16 оценки в Google Play</span><span lang="en">· 16 ratings on Google Play</span></a>
+        <span class="sep" aria-hidden="true"></span>
+        <span lang="bg">Направено в България · PARKBOOK, Бургас</span><span lang="en">Made in Bulgaria · PARKBOOK, Burgas</span>
+      </div>
       <ul class="revs">
         <li>„Приложението е топ! Браво на разработчиците“ <span>— Mari</span></li>
         <li>„Впечатлена съм колко е лесно за използване“ <span>— Dimitrina</span></li>
-        <li>„Благодаря за хубавото приложение“ <span>— Dimitar</span></li>
       </ul>
-      <p class="by" lang="bg">Разработчик: PARKBOOK („Паркбоок“ ЕООД) — софтуерна фирма от Бургас.</p>
-      <p class="by" lang="en">Developer: PARKBOOK (Parkbook Ltd.) — a software company from Burgas, Bulgaria.</p>
     </div>
-    <!-- Колата-талисман от приложението: очите следят мишката, мига, при посочване се усмихва и подскача -->
-    <div class="mascotBox">
-      <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
-      <button class="mascot" id="mascot" type="button" aria-label="Моят автомобил">
-        <svg viewBox="16 14 70 66" aria-hidden="true">
-          <ellipse cx="50" cy="77" rx="28" ry="2.6" fill="#000" opacity=".3"/>
-          <g class="car">
-            <path d="M31 46 L37 31 Q39 26 45 26 L55 26 Q61 26 63 31 L69 46 Z" fill="#e8a33d"/>
-            <path d="M37 44 L41.5 33 Q42.5 30.5 45.5 30.5 L54.5 30.5 Q57.5 30.5 58.5 33 L63 44 Z" fill="#3a4150"/>
-            <rect x="20" y="43" width="60" height="23" rx="9" fill="#e8a33d"/>
-            <rect x="24" y="63" width="11" height="13" rx="3.5" fill="#14171c"/><rect x="65" y="63" width="11" height="13" rx="3.5" fill="#14171c"/>
-            <rect x="23" y="46" width="54" height="17" rx="7" fill="#14171c"/>
-            <circle cx="32" cy="54" r="7.5" fill="#5cc27f" opacity=".25"/><circle cx="68" cy="54" r="7.5" fill="#5cc27f" opacity=".25"/>
-            <g class="pupil"><circle cx="32" cy="54" r="5.2" fill="#5cc27f"/><circle cx="30.4" cy="52.4" r="1.5" fill="#fff" opacity=".75"/></g>
-            <g class="pupil"><circle cx="68" cy="54" r="5.2" fill="#5cc27f"/><circle cx="66.4" cy="52.4" r="1.5" fill="#fff" opacity=".75"/></g>
-            <rect class="lid" x="26" y="48.5" width="12" height="11" rx="5" fill="#14171c"/><rect class="lid" x="62" y="48.5" width="12" height="11" rx="5" fill="#14171c"/>
-            <path class="smile" d="M42 56.5 Q50 63.5 58 56.5" fill="none" stroke="#e8a33d" stroke-width="4.2" stroke-linecap="round"/>
-            <path class="smileBig" d="M41 55.5 Q50 61 59 55.5 Q57 63.5 50 63.5 Q43 63.5 41 55.5 Z" fill="#e8a33d"/>
-          </g>
-        </svg>
-      </button>
+    <div class="stage" id="stage">
+      <div class="phone" id="phone">
+        <img lang="bg" src="img/shot-bg-01.webp" width="540" height="960" fetchpriority="high" alt="Екран от приложението: всички срокове на колата на едно място">
+        <img lang="en" src="img/shot-en-01.webp" width="540" height="960" loading="lazy" alt="App screen: all the car’s deadlines in one place">
+      </div>
+      <div class="chip c1" aria-hidden="true"><span class="l"></span><span><span lang="bg">Гражданска</span><span lang="en">Insurance</span><small lang="bg">изтича след 7 дни</small><small lang="en">expires in 7 days</small></span></div>
+      <div class="chip c2" aria-hidden="true"><span class="l"></span><span><span lang="bg">Преглед</span><span lang="en">Inspection</span><small lang="bg">след 15 дни</small><small lang="en">in 15 days</small></span></div>
+      <div class="chip c3" aria-hidden="true"><span class="l"></span><span><span lang="bg">Каско</span><span lang="en">Casco</span><small lang="bg">210 дни · спокойно</small><small lang="en">210 days · relax</small></span></div>
+      <div class="mascotBox">
+        <div class="bubble" id="bubble"></div>
+        <button class="mascot" id="mascot" type="button" aria-label="Моят автомобил">
+          <svg viewBox="16 14 70 66" aria-hidden="true">
+            <ellipse cx="50" cy="77" rx="28" ry="2.6" fill="#000" opacity=".3"/>
+            <g class="car">
+              <path d="M31 46 L37 31 Q39 26 45 26 L55 26 Q61 26 63 31 L69 46 Z" fill="#e8a33d"/>
+              <path d="M37 44 L41.5 33 Q42.5 30.5 45.5 30.5 L54.5 30.5 Q57.5 30.5 58.5 33 L63 44 Z" fill="#3a4150"/>
+              <rect x="20" y="43" width="60" height="23" rx="9" fill="#e8a33d"/>
+              <rect x="24" y="63" width="11" height="13" rx="3.5" fill="#14171c"/><rect x="65" y="63" width="11" height="13" rx="3.5" fill="#14171c"/>
+              <rect x="23" y="46" width="54" height="17" rx="7" fill="#14171c"/>
+              <circle cx="32" cy="54" r="7.5" fill="#5cc27f" opacity=".25"/><circle cx="68" cy="54" r="7.5" fill="#5cc27f" opacity=".25"/>
+              <g class="pupil"><circle cx="32" cy="54" r="5.2" fill="#5cc27f"/><circle cx="30.4" cy="52.4" r="1.5" fill="#fff" opacity=".75"/></g>
+              <g class="pupil"><circle cx="68" cy="54" r="5.2" fill="#5cc27f"/><circle cx="66.4" cy="52.4" r="1.5" fill="#fff" opacity=".75"/></g>
+              <rect class="lid" x="26" y="48.5" width="12" height="11" rx="5" fill="#14171c"/><rect class="lid" x="62" y="48.5" width="12" height="11" rx="5" fill="#14171c"/>
+              <path class="smile" d="M42 56.5 Q50 63.5 58 56.5" fill="none" stroke="#e8a33d" stroke-width="4.2" stroke-linecap="round"/>
+              <path class="smileBig" d="M41 55.5 Q50 61 59 55.5 Q57 63.5 50 63.5 Q43 63.5 41 55.5 Z" fill="#e8a33d"/>
+            </g>
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 </div>
 
-<section id="action">
+<!-- Отличителният елемент: колата „кара“ по пътя на сроковете, докато скролваш (CSS, без JS) -->
+<section class="road" id="how">
   <div class="wrap">
-    <h2 class="dot" lang="bg">Виж го в действие</h2>
-    <h2 class="dot" lang="en">See it in action</h2>
-    <p class="sub" lang="bg">Кратки клипове от „Моят автомобил“ — колата-талисман, сроковете и партньорите.</p>
-    <p class="sub" lang="en">Short clips of “My Car” — the mascot car, the deadlines and the partners. <span class="note">(The videos are in Bulgarian.)</span></p>
-    <div class="reel">
-      <button class="reelBtn prev" type="button" aria-label="Назад / Previous">‹</button>
-      <div class="track" id="track">
-        <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/reklama.jpg" src="video/reklama.mp4"></video></div><figcaption><span lang="bg">Гражданската</span><span lang="en">Liability insurance</span></figcaption></figure>
-        <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/nastroenie.jpg" src="video/nastroenie.mp4"></video></div><figcaption><span lang="bg">Колата има настроение</span><span lang="en">The car has moods</span></figcaption></figure>
-        <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/pregled.jpg" src="video/pregled.mp4"></video></div><figcaption><span lang="bg">Преглед с вземане от адрес</span><span lang="en">Inspection with pick-up</span></figcaption></figure>
-        <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/napomnyane.jpg" src="video/napomnyane.mp4"></video></div><figcaption><span lang="bg">Напомня ти 4 пъти</span><span lang="en">Reminds you 4 times</span></figcaption></figure>
-        <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/zarejdane.jpg" src="video/zarejdane.mp4"></video></div><figcaption><span lang="bg">Колко харчи колата ти</span><span lang="en">What your car burns</span></figcaption></figure>
-        <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/motor.jpg" src="video/motor.mp4"></video></div><figcaption><span lang="bg">Кола + мотор</span><span lang="en">Car + motorcycle</span></figcaption></figure>
-        <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/podari.jpg" src="video/podari.mp4"></video></div><figcaption><span lang="bg">Подари 1 месец на приятел</span><span lang="en">Give a friend 1 month</span></figcaption></figure>
-      </div>
-      <button class="reelBtn next" type="button" aria-label="Напред / Next">›</button>
+    <div class="sectionHead rv">
+      <div><span class="label" lang="bg">Как работи</span><span class="label" lang="en">How it works</span>
+        <h2 lang="bg">Сроковете идват. Колата ти казва навреме.</h2><h2 lang="en">Deadlines come. Your car tells you in time.</h2></div>
+      <p lang="bg">Въвеждаш датата веднъж. После „Моят автомобил“ брои вместо теб и те подсеща четири пъти — докато има време да реагираш спокойно.</p>
+      <p lang="en">Enter the date once. “My Car” counts down for you and nudges you four times — while there’s still time to act calmly.</p>
+    </div>
+    <div class="track">
+      <div class="lane" aria-hidden="true"></div>
+      <svg class="roadCar" viewBox="16 14 70 66" aria-hidden="true"><use href="#car"/></svg>
+      <div class="stop s1"><div class="card"><small lang="bg">30 дни преди</small><small lang="en">30 days before</small><b lang="bg">„Прегледът наближава“</b><b lang="en">“Inspection is coming up”</b></div><span class="pin"></span><span class="num">30</span></div>
+      <div class="stop s2"><div class="card"><small lang="bg">15 дни преди</small><small lang="en">15 days before</small><b lang="bg">„Време е да си запишеш час“</b><b lang="en">“Time to book a slot”</b></div><span class="pin"></span><span class="num">15</span></div>
+      <div class="stop s3"><div class="card"><small lang="bg">7 дни преди</small><small lang="en">7 days before</small><b lang="bg">„Гражданската изтича“</b><b lang="en">“Insurance is expiring”</b></div><span class="pin"></span><span class="num">7</span></div>
+      <div class="stop s4"><div class="card"><small lang="bg">1 ден преди</small><small lang="en">1 day before</small><b lang="bg">„Утре е денят!“</b><b lang="en">“Tomorrow’s the day!”</b></div><span class="pin"></span><span class="num">1</span></div>
+    </div>
+    <div class="colors">
+      <span><i style="background:var(--red)"></i><span lang="bg">Червено — 7 дни или по-малко, или изтекло</span><span lang="en">Red — 7 days or less, or expired</span></span>
+      <span><i style="background:var(--yellow)"></i><span lang="bg">Жълто — до 15 дни</span><span lang="en">Yellow — up to 15 days</span></span>
+      <span><i style="background:var(--green)"></i><span lang="bg">Зелено — има време</span><span lang="en">Green — plenty of time</span></span>
     </div>
   </div>
 </section>
 
-<section id="app" class="alt">
+<section class="videos" id="action">
   <div class="wrap">
-    <a class="playBtn" id="playBtn" href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener"><span lang="bg">▶ Изтегли от Google Play</span><span lang="en">▶ Get it on Google Play</span></a>
-    <a class="playBtn" id="iosBtn" href="https://apps.apple.com/bg/app/id6827665344" target="_blank" rel="noopener"><span lang="bg"> Изтегли от App Store</span><span lang="en"> Download on the App Store</span></a>
-
-    <h2 class="dot" lang="bg">Моят автомобил – ГО и винетка</h2>
-    <h2 class="dot" lang="en">My Car – Insurance &amp; Vignette</h2>
-    <p class="sub" lang="bg">Никога вече изтекла гражданска или винетка. Приложението пази всички срокове на колата ти на едно място и ти напомня навреме — 30, 15, 7 и 1 ден преди да изтече нещо. Без регистрация, без имейл, без ЕГН.</p>
-    <p class="sub" lang="en">Never drive with expired insurance or vignette again. The app keeps all your car’s deadlines in one place and reminds you in time — 30, 15, 7 and 1 day before anything expires. No sign-up, no email, no personal ID number.</p>
-
-    <div class="grid" lang="bg">
-      <div class="card"><div class="ico">🚗</div><h3>Всички срокове на едно място</h3><p>Гражданска отговорност, винетка, годишен технически преглед, каско, смяна на масло и гуми.</p></div>
-      <div class="card"><div class="ico">🔔</div><h3>Напомняния навреме</h3><p>С Премиум: известие на телефона 30, 15, 7 и 1 ден преди изтичане — дори без интернет.</p></div>
-      <div class="card"><div class="ico">⛽</div><h3>Разход на гориво</h3><p>Записваш зарежданията и виждаш средния разход и сметката за месеца.</p></div>
-      <div class="card"><div class="ico">🏅</div><h3>Кола-талисман</h3><p>Усмихната кола, която се радва, когато всичко е наред. Медали, облекла и различни форми.</p></div>
-      <div class="card"><div class="ico">🏍️</div><h3>Коли и мотори</h3><p>До 10 превозни средства в едно приложение — за цялото семейство или малка фирма.</p></div>
-      <div class="card"><div class="ico">🔒</div><h3>Данните остават при теб</h3><p>Всичко, което въвеждаш, стои само на твоя телефон. Няма акаунт и няма рекламни банери.</p></div>
+    <div class="sectionHead rv">
+      <div><span class="label" lang="bg">Виж го в действие</span><span class="label" lang="en">See it in action</span>
+        <h2 lang="bg">Колата-талисман, сроковете и партньорите.</h2><h2 lang="en">The mascot car, the deadlines and the partners.</h2></div>
+      <p lang="bg">Кратки клипове от приложението. Натисни видео, за да го спреш.</p>
+      <p lang="en">Short clips from the app (in Bulgarian). Tap a video to pause it.</p>
     </div>
-    <div class="grid" lang="en">
-      <div class="card"><div class="ico">🚗</div><h3>All deadlines in one place</h3><p>Third-party liability insurance, vignette, annual roadworthiness inspection, casco, oil and tyre changes.</p></div>
-      <div class="card"><div class="ico">🔔</div><h3>Reminders in time</h3><p>With Premium: a phone notification 30, 15, 7 and 1 day before expiry — even offline.</p></div>
-      <div class="card"><div class="ico">⛽</div><h3>Fuel consumption</h3><p>Log your refuels and see your average consumption and the month’s fuel bill.</p></div>
-      <div class="card"><div class="ico">🏅</div><h3>Mascot car</h3><p>A smiling car that is happy when everything is in order. Medals, outfits and different shapes.</p></div>
-      <div class="card"><div class="ico">🏍️</div><h3>Cars and motorcycles</h3><p>Up to 10 vehicles in one app — for the whole family or a small business.</p></div>
-      <div class="card"><div class="ico">🔒</div><h3>Your data stays with you</h3><p>Everything you enter stays on your phone only. No account and no banner ads.</p></div>
-    </div>
-
-    <!-- Снимките са WebP (~30 KB); PNG остава като резервен вариант за стари браузъри -->
-    <div class="shots" lang="bg">
-      <picture><source srcset="img/shot-bg-01.webp" type="image/webp"><img src="img/shot-bg-01.png" width="540" height="960" loading="lazy" alt="Екран от приложението: всички срокове на колата на едно място"></picture>
-      <picture><source srcset="img/shot-bg-02.webp" type="image/webp"><img src="img/shot-bg-02.png" width="540" height="960" loading="lazy" alt="Екран от приложението: напомняне преди да изтече гражданската"></picture>
-      <picture><source srcset="img/shot-bg-03.webp" type="image/webp"><img src="img/shot-bg-03.png" width="540" height="960" loading="lazy" alt="Екран от приложението: дневник на зарежданията и разход на гориво"></picture>
-    </div>
-    <div class="shots" lang="en">
-      <picture><source srcset="img/shot-en-01.webp" type="image/webp"><img src="img/shot-en-01.png" width="540" height="960" loading="lazy" alt="App screen: all the car’s deadlines in one place"></picture>
-      <picture><source srcset="img/shot-en-02.webp" type="image/webp"><img src="img/shot-en-02.png" width="540" height="960" loading="lazy" alt="App screen: a reminder before the insurance expires"></picture>
-      <picture><source srcset="img/shot-en-03.webp" type="image/webp"><img src="img/shot-en-03.png" width="540" height="960" loading="lazy" alt="App screen: refuel log and fuel consumption"></picture>
-    </div>
-
-    <div class="price" lang="bg">
-      <span><b>Безплатно:</b> масло, гуми, зареждания и верига (за мотора) за една кола и един мотор</span>
-      <span><b>Премиум — 5,99 €/година:</b> сроковете на гражданска, винетка, преглед и каско с напомняния + до 10 коли и мотори.</span>
-      <span><b>Форми на колата:</b> седан, джип, спортно купе, ретро, такси и още — част са безплатни, част в премиум, останалите по 1,19 € (всички за 5,99 €) и остават твои завинаги</span>
-    </div>
-    <div class="price" lang="en">
-      <span><b>Free:</b> oil, tyres, refuels and chain (for the motorcycle) for one car and one motorcycle</span>
-      <span><b>Premium — €5.99/year:</b> insurance, vignette, inspection and casco deadlines with reminders + up to 10 cars and motorcycles.</span>
-      <span><b>Car shapes:</b> sedan, SUV, sports coupé, retro, taxi and more — some free, some in premium, the rest €1.19 each (all for €5.99), yours forever</span>
-    </div>
-
-    <p class="sub" style="margin:22px 0 0" lang="bg">Приложението е на български и английски. „Моят автомобил“ не е застраховател или брокер — бутоните към партньори само те отвеждат на техния сайт. <a href="https://petyo-nsk.github.io/Car-tracker-app/privacy.html?lang=bg">Политика за поверителност</a> · <a href="https://petyo-nsk.github.io/Car-tracker-app/terms.html?lang=bg">Общи условия</a></p>
-    <p class="sub" style="margin:22px 0 0" lang="en">Available in Bulgarian and English. “My Car” is not an insurer or broker — partner buttons only take you to the partner’s website. <a href="https://petyo-nsk.github.io/Car-tracker-app/privacy.html?lang=en">Privacy Policy</a> · <a href="https://petyo-nsk.github.io/Car-tracker-app/terms.html?lang=en">Terms of Use</a></p>
-  </div>
-</section>
-
-<section id="support">
-  <div class="wrap">
-    <h2 class="dot" lang="bg">Подкрепи „Моят автомобил“</h2>
-    <h2 class="dot" lang="en">Support “My Car”</h2>
-    <div class="say"><div class="face" aria-hidden="true">🚗</div>
-      <p lang="bg">Харесва ти приложението? Има три начина да ни помогнеш да го правим по-добро. Третият ми е любим.</p>
-      <p lang="en">Like the app? There are three ways to help us make it better. The third one is my favourite.</p>
-    </div>
-
-    <div class="tiers" lang="bg">
-      <div class="tier">
-        <div class="lvl">Ниво 1</div><div class="big">🥉</div>
-        <h3>Сподели с приятел</h3><div class="cost">0 € · 10 секунди</div>
-        <p>Онзи приятел с изтеклата винетка. Знаеш кой. Линкът сам познава дали е с Android или iPhone.</p>
-        <div class="acts"><button type="button" data-share="bg">↗ Сподели</button></div>
-        <div class="react">— Ако го изпратиш, обещавам да не му мрънкам първата седмица.</div>
-      </div>
-      <div class="tier">
-        <div class="lvl">Ниво 2</div><div class="big">🥈</div>
-        <h3>Остави оценка</h3><div class="cost">0 € · 30 секунди</div>
-        <p>Пет звезди в магазина ни вдигат нагоре в търсенето — така ни намират хора, за които не плащаме реклама.</p>
-        <div class="acts"><a href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener">★ Google Play</a><a href="https://apps.apple.com/bg/app/id6827665344?action=write-review" target="_blank" rel="noopener">★ App Store</a></div>
-        <div class="react">— Ако са четири звезди, кажи ми защо. Ако са пет — благодаря, ще се похваля на другите коли.</div>
-      </div>
-      <div class="tier gold">
-        <span class="tag">НАЙ-ПОЛЕЗНО</span>
-        <div class="lvl">Ниво 3</div><div class="big">🥇</div>
-        <h3>Вземи Премиум</h3><div class="cost">5,99 € на година · 0,50 € на месец</div>
-        <p>Напомняния за гражданска, винетка, преглед и каско + до 10 коли и мотори. Това плаща сървърите, проверката на винетки и новите функции. Без реклами — никога.</p>
-        <div class="acts"><a class="main" href="app/?utm_campaign=site_support" target="_blank" rel="noopener">Вземи Премиум</a><a href="app/?utm_campaign=site_support&amp;code=AUTO30" target="_blank" rel="noopener">Пробвай 30 дни безплатно</a></div>
-        <div class="react">— По-евтино от една глоба. Много по-евтино. Не питай откъде знам.</div>
-      </div>
-    </div>
-
-    <div class="tiers" lang="en">
-      <div class="tier">
-        <div class="lvl">Level 1</div><div class="big">🥉</div>
-        <h3>Share with a friend</h3><div class="cost">€0 · 10 seconds</div>
-        <p>That friend with the expired vignette. You know the one. The link detects Android or iPhone by itself.</p>
-        <div class="acts"><button type="button" data-share="en">↗ Share</button></div>
-        <div class="react">— Send it and I promise not to nag them for the first week.</div>
-      </div>
-      <div class="tier">
-        <div class="lvl">Level 2</div><div class="big">🥈</div>
-        <h3>Leave a rating</h3><div class="cost">€0 · 30 seconds</div>
-        <p>Five stars push us up in store search — that’s how people find us without us paying for ads.</p>
-        <div class="acts"><a href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener">★ Google Play</a><a href="https://apps.apple.com/bg/app/id6827665344?action=write-review" target="_blank" rel="noopener">★ App Store</a></div>
-        <div class="react">— Four stars? Tell me why. Five? Thanks, I’ll brag to the other cars.</div>
-      </div>
-      <div class="tier gold">
-        <span class="tag">MOST USEFUL</span>
-        <div class="lvl">Level 3</div><div class="big">🥇</div>
-        <h3>Get Premium</h3><div class="cost">€5.99 a year · €0.50 a month</div>
-        <p>Reminders for insurance, vignette, inspection and casco + up to 10 cars and motorcycles. It pays for the servers, the vignette checks and new features. No ads — ever.</p>
-        <div class="acts"><a class="main" href="app/?utm_campaign=site_support" target="_blank" rel="noopener">Get Premium</a><a href="app/?utm_campaign=site_support&amp;code=AUTO30" target="_blank" rel="noopener">Try 30 days free</a></div>
-        <div class="react">— Cheaper than a fine. Much cheaper. Don’t ask how I know.</div>
-      </div>
-    </div>
-    <p class="fine" lang="bg">Премиумът се купува в приложението през Google Play или App Store и се спира по всяко време от настройките на телефона. Кодът за 30 дни се въвежда в приложението („Премиум → Промокод“); на iPhone линкът го въвежда сам.</p>
-    <p class="fine" lang="en">Premium is bought inside the app through Google Play or the App Store and can be cancelled any time in your phone settings. The 30-day code is entered in the app (“Premium → Promo code”); on iPhone the link enters it for you.</p>
-  </div>
-</section>
-
-<!-- Чести въпроси (28.11.2026) — същите отговори са и в FAQPage JSON-LD в <head>; при промяна смени и двете -->
-<section id="faq" class="alt">
-  <div class="wrap">
-    <h2 class="dot" lang="bg">Чести въпроси</h2>
-    <h2 class="dot" lang="en">Frequently asked questions</h2>
-    <div class="faq" lang="bg" style="margin-top:22px">
-      <details><summary>Трябва ли регистрация?</summary><p>Не. Приложението работи без регистрация, без имейл и без ЕГН. Всичко, което въвеждаш, остава само на телефона ти.</p></details>
-      <details><summary>За Android ли е или за iPhone?</summary><p>И за двата — „Моят автомобил“ се изтегля от Google Play и от App Store.</p></details>
-      <details><summary>Колко струва?</summary><p>Дневниците за масло, гуми, зареждания и веригата на мотора са безплатни за 1 кола и 1 мотор. Сроковете на гражданската, винетката, прегледа и каското са с Премиум — 5,99 € на година.</p></details>
-      <details><summary>Кога ще ми напомни?</summary><p>С Премиум инсталираното приложение ти праща известие 30, 15, 7 и 1 ден преди да изтече гражданската, винетката, прегледът или каското.</p></details>
-      <details><summary>Как се проверява винетката?</summary><p>По регистрационния номер на колата: въвеждаш го веднъж и приложението проверява до кога важи е-винетката.</p></details>
-      <details><summary>Какво значат цветовете?</summary><p>Червено — остават 7 дни или по-малко, или срокът вече е изтекъл. Жълто — до 15 дни. Зелено — има достатъчно време.</p></details>
-    </div>
-    <div class="faq" lang="en" style="margin-top:22px">
-      <details><summary>Do I need to sign up?</summary><p>No. The app works without sign-up, email or personal ID number. Everything you enter stays on your phone only.</p></details>
-      <details><summary>Is it for Android or iPhone?</summary><p>Both — “My Car” is on Google Play and the App Store.</p></details>
-      <details><summary>How much does it cost?</summary><p>The logs for oil, tyres, refuels and the motorcycle chain are free for 1 car and 1 motorcycle. Insurance, vignette, inspection and casco deadlines come with Premium — €5.99 a year.</p></details>
-      <details><summary>When will it remind me?</summary><p>With Premium, the installed app sends a notification 30, 15, 7 and 1 day before your insurance, vignette, inspection or casco expires.</p></details>
-      <details><summary>How is the vignette checked?</summary><p>By the car’s plate number: you enter it once and the app checks how long the e-vignette is valid.</p></details>
-      <details><summary>What do the colours mean?</summary><p>Red — 7 days or less left, or already expired. Yellow — up to 15 days. Green — plenty of time.</p></details>
+    <div class="vrow" id="track">
+      <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/reklama.jpg" src="video/reklama.mp4"></video></div><figcaption><span lang="bg">Гражданската</span><span lang="en">Liability insurance</span></figcaption></figure>
+      <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/napomnyane.jpg" src="video/napomnyane.mp4"></video></div><figcaption><span lang="bg">Напомня ти 4 пъти</span><span lang="en">Reminds you 4 times</span></figcaption></figure>
+      <figure class="clip"><div class="phoneFrame"><video muted loop playsinline preload="none" poster="video/pregled.jpg" src="video/pregled.mp4"></video></div><figcaption><span lang="bg">Преглед с вземане от адрес</span><span lang="en">Inspection with pick-up</span></figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- Данните на фирмата — в прозорец, който се отваря от името на фирмата долу вляво или от „Фирмата“ в менюто.
+<section class="bento" id="app">
+  <div class="wrap">
+    <div class="sectionHead rv">
+      <div><span class="label" lang="bg">Всичко за колата</span><span class="label" lang="en">Everything for your car</span>
+        <h2 lang="bg">Едно място за всичко, което обикновено забравяш.</h2><h2 lang="en">One place for everything you usually forget.</h2></div>
+      <p lang="bg">Гражданска, винетка, годишен преглед, каско, масло и гуми — подредени, с цвят на статуса. Приложението е на български и английски.</p>
+      <p lang="en">Liability insurance, vignette, annual inspection, casco, oil and tyres — organised, with a status colour. The app is in Bulgarian and English.</p>
+    </div>
+    <div class="grid">
+      <div class="tile t1 rv">
+        <div class="ic"><svg class="icon"><use href="#i-bell"/></svg></div>
+        <h3 lang="bg">Напомняния, които не пропускаш</h3><h3 lang="en">Reminders you won’t miss</h3>
+        <p lang="bg">С Премиум: известие на телефона 30, 15, 7 и 1 ден преди изтичане — дори без интернет.</p>
+        <p lang="en">With Premium: a phone notification 30, 15, 7 and 1 day before expiry — even offline.</p>
+        <div class="notes" aria-hidden="true">
+          <div class="note"><span class="ni"><svg><use href="#i-bell"/></svg></span><span><b lang="bg">Моят автомобил · сега</b><b lang="en">My Car · now</b><span lang="bg">Гражданската изтича след 7 дни.</span><span lang="en">Your insurance expires in 7 days.</span></span></div>
+          <div class="note"><span class="ni"><svg><use href="#i-bell"/></svg></span><span><b lang="bg">Моят автомобил · вчера</b><b lang="en">My Car · yesterday</b><span lang="bg">Прегледът е след 15 дни.</span><span lang="en">Inspection is in 15 days.</span></span></div>
+        </div>
+      </div>
+      <div class="tile t2 rv">
+        <div class="ic"><svg class="icon"><use href="#i-lock"/></svg></div>
+        <h3 lang="bg">Данните остават при теб</h3><h3 lang="en">Your data stays with you</h3>
+        <p lang="bg">Без регистрация, имейл и ЕГН. Всичко стои само на телефона ти. Без рекламни банери.</p>
+        <p lang="en">No sign-up, email or ID number. Everything stays on your phone. No banner ads.</p>
+      </div>
+      <div class="tile t3 rv">
+        <div class="ic"><svg class="icon"><use href="#i-plate"/></svg></div>
+        <h3 lang="bg">Винетката — по номера</h3><h3 lang="en">Vignette — by plate number</h3>
+        <p lang="bg">Въвеждаш регистрационния номер веднъж и приложението проверява до кога важи е-винетката.</p>
+        <p lang="en">Enter the plate number once and the app checks how long the e-vignette is valid.</p>
+      </div>
+      <div class="tile t4 rv">
+        <div class="ic"><svg class="icon"><use href="#i-fuel"/></svg></div>
+        <h3 lang="bg">Разход на гориво</h3><h3 lang="en">Fuel consumption</h3>
+        <p lang="bg">Записваш зарежданията и виждаш средния разход и сметката за месеца.</p>
+        <p lang="en">Log your refuels and see your average consumption and the month’s bill.</p>
+      </div>
+      <div class="tile t5 rv">
+        <div class="ic"><svg class="icon"><use href="#i-cars"/></svg></div>
+        <h3 lang="bg">Коли и мотори</h3><h3 lang="en">Cars and motorcycles</h3>
+        <p lang="bg">До 10 превозни средства — за цялото семейство или малка фирма.</p>
+        <p lang="en">Up to 10 vehicles — for the whole family or a small business.</p>
+      </div>
+      <div class="tile t6 rv"><div><div class="big">4×</div><p lang="bg">напомняния за всеки срок</p><p lang="en">reminders for every deadline</p></div></div>
+    </div>
+    <div class="shotsRow" lang="bg">
+      <img src="img/shot-bg-01.webp" width="540" height="960" loading="lazy" alt="Екран от приложението: всички срокове на колата на едно място">
+      <img src="img/shot-bg-02.webp" width="540" height="960" loading="lazy" alt="Екран от приложението: напомняне преди да изтече гражданската">
+      <img src="img/shot-bg-03.webp" width="540" height="960" loading="lazy" alt="Екран от приложението: дневник на зарежданията и разход на гориво">
+    </div>
+    <div class="shotsRow" lang="en">
+      <img src="img/shot-en-01.webp" width="540" height="960" loading="lazy" alt="App screen: all the car’s deadlines in one place">
+      <img src="img/shot-en-02.webp" width="540" height="960" loading="lazy" alt="App screen: a reminder before the insurance expires">
+      <img src="img/shot-en-03.webp" width="540" height="960" loading="lazy" alt="App screen: refuel log and fuel consumption">
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <div class="sectionHead rv">
+      <div><span class="label" lang="bg">Цени</span><span class="label" lang="en">Pricing</span>
+        <h2 lang="bg">Започваш с 0&nbsp;€. Документите — с Премиум.</h2><h2 lang="en">Start at €0. Documents come with Premium.</h2></div>
+      <p lang="bg">Една година Премиум е 5,99 € — около 50 цента на месец. Спираш по всяко време от настройките на телефона.</p>
+      <p lang="en">A year of Premium is €5.99 — about 50 cents a month. Cancel any time in your phone settings.</p>
+    </div>
+    <div class="plans rv">
+      <div class="plan free">
+        <h3 lang="bg">Основно</h3><h3 lang="en">Basic</h3>
+        <div class="amt">0 € <small lang="bg">завинаги</small><small lang="en">forever</small></div>
+        <ul lang="bg">
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>1 кола + 1 мотор</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Масло, гуми, зареждания и верига (за мотора)</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Колата-талисман и медалите</li>
+          <li><svg aria-hidden="true"><use href="#no"/></svg>Сроковете на документите</li>
+        </ul>
+        <ul lang="en">
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>1 car + 1 motorcycle</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Oil, tyres, refuels and chain (for the motorcycle)</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>The mascot car and medals</li>
+          <li><svg aria-hidden="true"><use href="#no"/></svg>Document deadlines</li>
+        </ul>
+      </div>
+      <div class="plan prem">
+        <span class="tag" lang="bg">НАЙ-ПОЛЕЗНО</span><span class="tag" lang="en">MOST USEFUL</span>
+        <h3>Премиум<span lang="en" style="display:none"></span></h3>
+        <div class="amt">5,99 € <small lang="bg">на година</small><small lang="en">a year</small></div>
+        <ul lang="bg">
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Гражданска, винетка, преглед и каско със статус</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Напомняния 30, 15, 7 и 1 ден преди края</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>До 10 коли и мотори</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Всичко от „Основно“. Без реклами — никога.</li>
+        </ul>
+        <ul lang="en">
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Insurance, vignette, inspection and casco with status</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Reminders 30, 15, 7 and 1 day before expiry</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Up to 10 cars and motorcycles</li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg>Everything in Basic. No ads — ever.</li>
+        </ul>
+        <div class="acts">
+          <a class="btn main" href="app/?utm_campaign=site_price"><span lang="bg">Изтегли приложението</span><span lang="en">Get the app</span></a>
+          <a class="btn ghost" href="app/?utm_campaign=site_price&amp;code=AUTO30"><span lang="bg">Пробвай 30 дни с код AUTO30</span><span lang="en">Try 30 days with code AUTO30</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="extra rv">
+      <div lang="bg"><b>Форми на колата:</b> седан, джип, спортно купе, ретро, такси и още — част са безплатни, част в Премиум, останалите по 1,19 € (всички за 5,99 €) и остават твои завинаги.</div>
+      <div lang="en"><b>Car shapes:</b> sedan, SUV, sports coupé, retro, taxi and more — some free, some in Premium, the rest €1.19 each (all for €5.99), yours forever.</div>
+      <div lang="bg"><b>Как се ползва кодът:</b> в приложението „Премиум → Промокод“. На iPhone линкът го въвежда сам. Премиумът се купува през Google Play или App Store.</div>
+      <div lang="en"><b>Using the code:</b> in the app, “Premium → Promo code”. On iPhone the link enters it for you. Premium is bought through Google Play or the App Store.</div>
+    </div>
+    <p class="fine" lang="bg">„Моят автомобил“ не е застраховател или брокер — бутоните към партньори само те отвеждат на техния сайт. <a href="https://petyo-nsk.github.io/Car-tracker-app/privacy.html?lang=bg">Политика за поверителност</a> · <a href="https://petyo-nsk.github.io/Car-tracker-app/terms.html?lang=bg">Общи условия</a></p>
+    <p class="fine" lang="en">“My Car” is not an insurer or broker — partner buttons only take you to the partner’s website. <a href="https://petyo-nsk.github.io/Car-tracker-app/privacy.html?lang=en">Privacy Policy</a> · <a href="https://petyo-nsk.github.io/Car-tracker-app/terms.html?lang=en">Terms of Use</a></p>
+  </div>
+</section>
+
+<section class="support" id="support">
+  <div class="wrap">
+    <div class="sectionHead rv">
+      <div><span class="label" lang="bg">Подкрепи „Моят автомобил“</span><span class="label" lang="en">Support “My Car”</span>
+        <h2 lang="bg">Три начина да помогнеш. Третият ми е любим.</h2><h2 lang="en">Three ways to help. The third is my favourite.</h2></div>
+      <p lang="bg">Правим приложението сами, без инвеститори и без реклами. Всяко споделяне и всяка звезда ни помагат да стигнем до повече шофьори.</p>
+      <p lang="en">We build the app ourselves, without investors or ads. Every share and every star helps us reach more drivers.</p>
+    </div>
+    <div class="helpGrid">
+      <div class="help rv">
+        <h3 lang="bg">Сподели с приятел</h3><h3 lang="en">Share with a friend</h3>
+        <span class="cost" lang="bg">0 € · 10 секунди</span><span class="cost" lang="en">€0 · 10 seconds</span>
+        <p lang="bg">Онзи приятел с изтеклата винетка. Знаеш кой. Линкът сам познава дали е с Android или iPhone.</p>
+        <p lang="en">That friend with the expired vignette. You know the one. The link detects Android or iPhone by itself.</p>
+        <div class="acts"><button type="button" data-share="bg" lang="bg">Сподели</button><button type="button" data-share="en" lang="en">Share</button></div>
+        <div class="react" lang="bg">— Ако го изпратиш, обещавам да не му мрънкам първата седмица.</div>
+        <div class="react" lang="en">— Send it and I promise not to nag them for the first week.</div>
+      </div>
+      <div class="help rv">
+        <h3 lang="bg">Остави оценка</h3><h3 lang="en">Leave a rating</h3>
+        <span class="cost" lang="bg">0 € · 30 секунди</span><span class="cost" lang="en">€0 · 30 seconds</span>
+        <p lang="bg">Пет звезди в магазина ни вдигат нагоре в търсенето — така ни намират хора, за които не плащаме реклама.</p>
+        <p lang="en">Five stars push us up in store search — that’s how people find us without us paying for ads.</p>
+        <div class="acts"><a href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener">Google Play</a><a href="https://apps.apple.com/bg/app/id6827665344?action=write-review" target="_blank" rel="noopener">App Store</a></div>
+        <div class="react" lang="bg">— Ако са четири звезди, кажи ми защо. Ако са пет — ще се похваля на другите коли.</div>
+        <div class="react" lang="en">— Four stars? Tell me why. Five? I’ll brag to the other cars.</div>
+      </div>
+      <div class="help gold rv">
+        <h3 lang="bg">Вземи Премиум</h3><h3 lang="en">Get Premium</h3>
+        <span class="cost" lang="bg">5,99 € на година · 0,50 € на месец</span><span class="cost" lang="en">€5.99 a year · €0.50 a month</span>
+        <p lang="bg">Това плаща сървърите, проверката на винетки и новите функции. Без реклами — никога.</p>
+        <p lang="en">It pays for the servers, the vignette checks and new features. No ads — ever.</p>
+        <div class="acts"><a class="main" href="app/?utm_campaign=site_support" target="_blank" rel="noopener"><span lang="bg">Вземи Премиум</span><span lang="en">Get Premium</span></a><a href="app/?utm_campaign=site_support&amp;code=AUTO30" target="_blank" rel="noopener"><span lang="bg">Пробвай 30 дни</span><span lang="en">Try 30 days</span></a></div>
+        <div class="react" lang="bg">— По-евтино от една глоба. Много по-евтино. Не питай откъде знам.</div>
+        <div class="react" lang="en">— Cheaper than a fine. Much cheaper. Don’t ask how I know.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Чести въпроси — същите отговори са и в FAQPage JSON-LD в <head>; при промяна смени и двете -->
+<section id="faq">
+  <div class="wrap faqGrid">
+    <div class="rv"><span class="label" lang="bg">Чести въпроси</span><span class="label" lang="en">FAQ</span>
+      <h2 style="font-size:clamp(30px,3.6vw,52px); line-height:1.07; font-weight:800" lang="bg">Питат ни най-често</h2>
+      <h2 style="font-size:clamp(30px,3.6vw,52px); line-height:1.07; font-weight:800" lang="en">What people ask most</h2></div>
+    <div>
+      <div class="faq" lang="bg">
+        <details><summary>Трябва ли регистрация?</summary><p>Не. Приложението работи без регистрация, без имейл и без ЕГН. Всичко, което въвеждаш, остава само на телефона ти.</p></details>
+        <details><summary>За Android ли е или за iPhone?</summary><p>И за двата — „Моят автомобил“ се изтегля от Google Play и от App Store.</p></details>
+        <details><summary>Колко струва?</summary><p>Дневниците за масло, гуми, зареждания и веригата на мотора са безплатни за 1 кола и 1 мотор. Сроковете на гражданската, винетката, прегледа и каското са с Премиум — 5,99 € на година.</p></details>
+        <details><summary>Кога ще ми напомни?</summary><p>С Премиум инсталираното приложение ти праща известие 30, 15, 7 и 1 ден преди да изтече гражданската, винетката, прегледът или каското.</p></details>
+        <details><summary>Как се проверява винетката?</summary><p>По регистрационния номер на колата: въвеждаш го веднъж и приложението проверява до кога важи е-винетката.</p></details>
+        <details><summary>Какво значат цветовете?</summary><p>Червено — остават 7 дни или по-малко, или срокът вече е изтекъл. Жълто — до 15 дни. Зелено — има достатъчно време.</p></details>
+      </div>
+      <div class="faq" lang="en">
+        <details><summary>Do I need to sign up?</summary><p>No. The app works without sign-up, email or personal ID number. Everything you enter stays on your phone only.</p></details>
+        <details><summary>Is it for Android or iPhone?</summary><p>Both — “My Car” is on Google Play and the App Store.</p></details>
+        <details><summary>How much does it cost?</summary><p>The logs for oil, tyres, refuels and the motorcycle chain are free for 1 car and 1 motorcycle. Insurance, vignette, inspection and casco deadlines come with Premium — €5.99 a year.</p></details>
+        <details><summary>When will it remind me?</summary><p>With Premium, the installed app sends a notification 30, 15, 7 and 1 day before your insurance, vignette, inspection or casco expires.</p></details>
+        <details><summary>How is the vignette checked?</summary><p>By the car’s plate number: you enter it once and the app checks how long the e-vignette is valid.</p></details>
+        <details><summary>What do the colours mean?</summary><p>Red — 7 days or less left, or already expired. Yellow — up to 15 days. Green — plenty of time.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="final">
+  <div class="wrap">
+    <div class="finalBox rv">
+      <div>
+        <h2 lang="bg">Остави сроковете на нас.</h2><h2 lang="en">Leave the deadlines to us.</h2>
+        <p lang="bg">Изтегли „Моят автомобил“ — отнема минута, а пести нерви цяла година.</p>
+        <p lang="en">Get “My Car” — it takes a minute and saves you stress all year.</p>
+        <div class="badges">
+          <a class="badge" href="https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gplay"/></svg><span><small lang="bg">Изтегли от</small><small lang="en">Get it on</small><b>Google Play</b></span></a>
+          <a class="badge" href="https://apps.apple.com/bg/app/id6827665344" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg><span><small lang="bg">Изтегли от</small><small lang="en">Download on the</small><b>App Store</b></span></a>
+        </div>
+      </div>
+      <svg class="mascotBig" viewBox="16 14 70 66" aria-hidden="true"><use href="#car"/></svg>
+    </div>
+  </div>
+</div>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap contact">
+    <div class="rv">
+      <span class="label" lang="bg">Контакт</span><span class="label" lang="en">Contact</span>
+      <h2 lang="bg">Въпроси, идеи, партньорство?</h2><h2 lang="en">Questions, ideas, partnership?</h2>
+      <a class="mail" href="mailto:support@parkbook.bg">support@parkbook.bg</a>
+      <p lang="bg">Отговаряме на български и английски.</p><p lang="en">We reply in Bulgarian and English.</p>
+      <div class="chat">
+        <a href="https://wa.me/359894900690" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+        <a href="viber://chat?number=%2B359894900690"><svg aria-hidden="true"><use href="#i-chat"/></svg>Viber</a>
+        <a href="tel:+359894900690"><svg aria-hidden="true"><use href="#i-phone"/></svg>0894 900 690</a>
+      </div>
+    </div>
+    <div class="partnerBox rv">
+      <h3 lang="bg">Сервиз, детайлинг, застрахователи, автоключари?</h3><h3 lang="en">Garage, detailing, insurer, locksmith?</h3>
+      <p lang="bg">Шофьорите в приложението търсят точно теб. Стани партньор и получавай клиенти с код за отстъпка.</p>
+      <p lang="en">Drivers in the app are looking for you. Become a partner and get customers with a discount code.</p>
+      <a class="btn main" href="partneri/" lang="bg">Стани партньор</a><a class="btn main" href="partneri/?lang=en" lang="en">Become a partner</a>
+      <p style="margin:16px 0 0; font-size:14px"><a href="mailto:contact@parkbook.bg">contact@parkbook.bg</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- Данните на фирмата — в прозорец, който се отваря от името на фирмата долу или от адрес …#company.
      Остават в страницата (законът изисква да са лесно достъпни), само не заемат място. -->
 <dialog id="company" class="companyDlg" aria-labelledby="companyTitle">
   <button class="dlgClose" type="button" aria-label="Затвори / Close">✕</button>
   <div class="two">
     <div id="companyTitle">
-      <h2 class="dot" lang="bg">За фирмата</h2>
-      <h2 class="dot" lang="en">About the company</h2>
-      <p class="sub" lang="bg">„Паркбоок“ ЕООД е регистрирана в Бургас през 2025 г. Занимаваме се с:</p>
-      <p class="sub" lang="en">Parkbook Ltd. was registered in Burgas, Bulgaria, in 2025. What we do:</p>
-      <ul class="plain" lang="bg">
+      <h2 lang="bg">За фирмата</h2><h2 lang="en">About the company</h2>
+      <p lang="bg">„Паркбоок“ ЕООД е регистрирана в Бургас през 2025 г. Занимаваме се с:</p>
+      <p lang="en">Parkbook Ltd. was registered in Burgas, Bulgaria, in 2025. What we do:</p>
+      <ul lang="bg">
         <li>разработка, внедряване и поддръжка на софтуерни продукти и мобилни приложения;</li>
         <li>онлайн платформи и дигитални услуги;</li>
         <li>собствени продукти за шофьори — първият е „Моят автомобил“.</li>
       </ul>
-      <ul class="plain" lang="en">
+      <ul lang="en">
         <li>development, deployment and maintenance of software products and mobile apps;</li>
         <li>online platforms and digital services;</li>
         <li>our own products for drivers — the first one is “My Car”.</li>
@@ -530,30 +740,36 @@ footer a{color:var(--muted);}
   </div>
 </dialog>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <h2 lang="bg">Въпроси, идеи, партньорство?</h2>
-      <h2 lang="en">Questions, ideas, partnership?</h2>
-      <a class="mail" href="mailto:support@parkbook.bg">support@parkbook.bg</a>
-      <p lang="bg">Отговаряме на български и английски.</p>
-      <p lang="en">We reply in Bulgarian and English.</p>
-      <div class="chat"><a href="https://wa.me/359894900690" target="_blank" rel="noopener">💬 WhatsApp</a><a href="viber://chat?number=%2B359894900690">💜 Viber</a><a href="tel:+359894900690">📞 0894 900 690</a></div>
-      <p class="partner" lang="bg">За партньорство (сервизи, детайлинг, застрахователи, автоключари): <a href="partneri/">стани партньор →</a>, <a href="mailto:contact@parkbook.bg">contact@parkbook.bg</a> или ни пишете в WhatsApp / Viber.</p>
-      <p class="partner" lang="en">For partnerships (garages, detailing, insurers, locksmiths): <a href="partneri/?lang=en">become a partner →</a>, <a href="mailto:contact@parkbook.bg">contact@parkbook.bg</a> or message us on WhatsApp / Viber.</p>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
   <div class="wrap logoParkWrap"><video id="logoPark" class="logoPark" muted playsinline preload="none" aria-hidden="true"></video></div>
-  <div class="wrap">
-    <span lang="bg">© 2026 <button class="coLink" type="button" data-company>„Паркбоок“ ЕООД</button> · ЕИК 208335426 · гр. Бургас</span>
-    <span lang="en">© 2026 <button class="coLink" type="button" data-company>Parkbook Ltd.</button> · UIC 208335426 · Burgas, Bulgaria</span>
-    <span lang="bg">Сайтът не ползва бисквитки и не разпознава посетителите — броим само колко пъти е отворена всяка страница на ден.</span>
-    <span lang="en">This site uses no cookies and does not identify visitors — we only count how many times each page is opened per day.</span>
+  <div class="wrap fgrid">
+    <div>
+      <img src="img/logo.png" width="1120" height="260" alt="parkbook" loading="lazy" style="height:30px; width:auto; margin:0 0 14px -6px">
+      <p style="margin:0" lang="bg">© 2026 <button class="coLink" type="button" data-company>„Паркбоок“ ЕООД</button> · ЕИК 208335426 · гр. Бургас</p>
+      <p style="margin:0" lang="en">© 2026 <button class="coLink" type="button" data-company>Parkbook Ltd.</button> · UIC 208335426 · Burgas, Bulgaria</p>
+      <p style="margin:10px 0 0" lang="bg">Сайтът не ползва бисквитки и не разпознава посетителите — броим само колко пъти е отворена всяка страница на ден.</p>
+      <p style="margin:10px 0 0" lang="en">This site uses no cookies and does not identify visitors — we only count how many times each page is opened per day.</p>
+    </div>
+    <div>
+      <h4 lang="bg">Приложението</h4><h4 lang="en">The app</h4>
+      <ul>
+        <li><a href="#how"><span lang="bg">Как работи</span><span lang="en">How it works</span></a></li>
+        <li><a href="#price"><span lang="bg">Цени</span><span lang="en">Pricing</span></a></li>
+        <li><a href="#faq"><span lang="bg">Чести въпроси</span><span lang="en">FAQ</span></a></li>
+        <li><a href="blog/"><span lang="bg">Блог</span><span lang="en">Blog</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 lang="bg">Фирмата</h4><h4 lang="en">Company</h4>
+      <ul>
+        <li><a href="partneri/"><span lang="bg">За партньори</span><span lang="en">For partners</span></a></li>
+        <li><a href="#company" data-company><span lang="bg">Данни за фирмата</span><span lang="en">Company details</span></a></li>
+        <li><a href="https://petyo-nsk.github.io/Car-tracker-app/privacy.html?lang=bg" lang="bg">Поверителност</a><a href="https://petyo-nsk.github.io/Car-tracker-app/privacy.html?lang=en" lang="en">Privacy</a></li>
+        <li><a href="https://petyo-nsk.github.io/Car-tracker-app/terms.html?lang=bg" lang="bg">Общи условия</a><a href="https://petyo-nsk.github.io/Car-tracker-app/terms.html?lang=en" lang="en">Terms</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
@@ -575,7 +791,7 @@ function show(l){
   document.documentElement.dataset.l = l;
   document.documentElement.lang = l;
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.l === l));
-  document.title = l === 'en' ? 'My Car — a car app with reminders for insurance, vignette and inspection' : 'Моят автомобил — приложение за колата с напомняне за гражданска, винетка и преглед';
+  document.title = l === 'en' ? 'My Car — reminders for insurance, vignette, inspection' : 'Моят автомобил — напомняне за ГО, винетка и преглед';
 }
 let l = 'bg';
 try{ l = new URLSearchParams(location.search).get('lang') || localStorage.getItem('car-tracker-lang-v1') || 'bg'; }catch(e){}
@@ -585,34 +801,45 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
   try{ localStorage.setItem('car-tracker-lang-v1', b.dataset.l); }catch(e){}
 }));
 
-// ==== Данните на фирмата: прозорец от името долу вляво, от „Фирмата“ в менюто и от адрес …#company ====
+// ==== Данните на фирмата: прозорец от името долу и от адрес …#company ====
 (function(){
   const dlg = document.getElementById('company');
   if(!dlg || !dlg.showModal) return;
   const open = e=>{ if(e) e.preventDefault(); if(!dlg.open) dlg.showModal(); };
   document.querySelectorAll('[data-company], a[href="#company"]').forEach(el=>el.addEventListener('click', open));
   dlg.querySelector('.dlgClose').addEventListener('click', ()=>dlg.close());
-  dlg.addEventListener('click', e=>{   // клик извън прозореца (по затъмнения фон) го затваря
+  dlg.addEventListener('click', e=>{
     const r = dlg.getBoundingClientRect();
     if(e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) dlg.close();
   });
   if(location.hash === '#company') open();
 })();
 
+// ==== Телефонът в началото се накланя леко след мишката (компютър; не и при „намалено движение“) ====
+(function(){
+  const st = document.getElementById('stage'), ph = document.getElementById('phone');
+  if(!st || !ph || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(pointer:fine)').matches) return;
+  st.addEventListener('pointermove', e=>{
+    const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    ph.style.transform = `translateX(-50%) rotateY(${(-16 + x * 18).toFixed(1)}deg) rotateX(${(6 - y * 10).toFixed(1)}deg) rotateZ(2deg)`;
+  });
+  st.addEventListener('pointerleave', ()=>{ ph.style.transform = ''; });
+})();
+
 // ==== Живият талисман ====
 // Очите следят мишката (на телефон — бавно се оглеждат сами), мига, при посочване/натискане се усмихва и подскача,
-// на 15–20 сек. казва нещо. Тонът е като в приложението. При „намалено движение“ — нищо не мърда.
+// на 15–20 сек. казва нещо. Анимацията спира, когато талисманът не се вижда или страницата е скрита. Без aria-live (не пречи на четците).
 (function(){
   const car = document.getElementById('mascot'), bubble = document.getElementById('bubble');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!car || calm) return;
   const pupils = car.querySelectorAll('.pupil');
   const LINES = {
-    bg: ['Винетката няма да се провери сама… всъщност в приложението — да. 😎', 'Документите са в ред. Аз съм в ред. Ти си в ред. 😎',
+    bg: ['Аз ще ти кажа навреме 😉', 'Документите са в ред. Аз съм в ред. Ти си в ред. 😎',
       'Аз помня сроковете. Ти карай. 🚗', 'Гражданска, винетка, преглед — моя работа. Твоята е да не ме драскаш. 😏',
       'Без регистрация. Без имейл. Без драма. ✨', 'Вече съм в Google Play и App Store. Чакам те там 💛', 'Ако бях човек, щях да те черпя кафе ☕',
       'Спокойствие на 4 колела ✨', 'Изми ли ме скоро? Питам без да питам. 🫧'],
-    en: ['The vignette won’t check itself… actually, in the app it will. 😎', 'Papers in order. I’m in order. You’re in order. 😎',
+    en: ['I’ll tell you in time 😉', 'Papers in order. I’m in order. You’re in order. 😎',
       'I remember the deadlines. You drive. 🚗', 'Insurance, vignette, inspection — my job. Yours is not to scratch me. 😏',
       'No sign-up. No email. No drama. ✨', 'Already on Google Play and the App Store. See you there 💛', 'If I were human, I’d buy you a coffee ☕',
       'Peace of mind on 4 wheels ✨', 'Washed me lately? Just asking. 🫧']
@@ -624,8 +851,9 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
   const lang = ()=>document.documentElement.dataset.l === 'en' ? 'en' : 'bg';
   const pick = (arr, last)=>{ let x; do{ x = arr[Math.floor(Math.random() * arr.length)]; }while(arr.length > 1 && x === last); return x; };
 
-  // Очите: целта е посоката към мишката; на устройства без мишка — бавно „оглеждане“
-  let tx = 0, ty = 0, cx = 0, cy = 0, mouse = false;
+  let visible = true;
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>{ visible = es[0].isIntersecting; if(visible && !raf) raf = requestAnimationFrame(loop); }).observe(car);
+  let tx = 0, ty = 0, cx = 0, cy = 0, mouse = false, raf = 0;
   addEventListener('pointermove', e=>{
     if(e.pointerType !== 'mouse') return;
     mouse = true;
@@ -633,62 +861,57 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
     const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 250);
     tx = dx / d * 2.2 * k; ty = dy / d * 1.6 * k;
   }, {passive:true});
-  let t0 = performance.now();
-  (function loop(now){
+  const t0 = performance.now();
+  function loop(now){
+    raf = 0;
+    if(!visible || document.hidden) return;   // спира, когато не се вижда
     if(!mouse){ const s = (now - t0) / 1000; tx = Math.sin(s * .55) * 2 + Math.sin(s * 1.3) * .4; ty = Math.sin(s * .37 + 1) * 1.1; }
     cx += (tx - cx) * .12; cy += (ty - cy) * .12;
     pupils.forEach(p=>p.setAttribute('transform', `translate(${cx.toFixed(2)} ${cy.toFixed(2)})`));
-    requestAnimationFrame(loop);
-  })(t0);
+    raf = requestAnimationFrame(loop);
+  }
+  raf = requestAnimationFrame(loop);
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && !raf) raf = requestAnimationFrame(loop); });
 
-  // Мигане на 2,5–6 сек. (понякога два пъти)
   function blink(){
-    car.classList.remove('blink'); void car.getBoundingClientRect(); car.classList.add('blink');
-    if(Math.random() < .2) setTimeout(()=>{ car.classList.remove('blink'); void car.getBoundingClientRect(); car.classList.add('blink'); }, 260);
+    if(visible && !document.hidden){
+      car.classList.remove('blink'); void car.getBoundingClientRect(); car.classList.add('blink');
+      if(Math.random() < .2) setTimeout(()=>{ car.classList.remove('blink'); void car.getBoundingClientRect(); car.classList.add('blink'); }, 260);
+    }
     setTimeout(blink, 2500 + Math.random() * 3500);
   }
   setTimeout(blink, 1800);
-
-  // Радост: усмивка + подскок
   function joy(){
     car.classList.add('joy'); car.classList.remove('jump'); void car.getBoundingClientRect(); car.classList.add('jump');
     clearTimeout(joy.t); joy.t = setTimeout(()=>car.classList.remove('joy', 'jump'), 900);
   }
   car.addEventListener('pointerenter', e=>{ if(e.pointerType === 'mouse') joy(); });
-
-  // Балонче с реплика за 5 сек.
   let last = '', hideT;
   function say(text){
     last = text; bubble.textContent = text; bubble.classList.add('on');
     clearTimeout(hideT); hideT = setTimeout(()=>bubble.classList.remove('on'), 5000);
   }
   car.addEventListener('click', ()=>{ joy(); say(pick(TAP[lang()], last)); });
-  (function idle(){ setTimeout(()=>{ if(!document.hidden) say(pick(LINES[lang()], last)); idle(); }, 15000 + Math.random() * 5000); })();
-  setTimeout(()=>say(LINES[lang()][0]), 3500);   // първата реплика малко след отваряне
+  (function idle(){ setTimeout(()=>{ if(!document.hidden && visible) say(pick(LINES[lang()], last)); idle(); }, 15000 + Math.random() * 5000); })();
+  setTimeout(()=>say(LINES[lang()][0]), 2500);
 })();
 
-// ==== Видеата: пускат се само когато се виждат (иначе не се теглят) ====
+// ==== Видеата: пускат се само когато се виждат (иначе не се теглят); натискане = пауза/пускане ====
 (function(){
   const track = document.getElementById('track');
   if(!track) return;
   const vids = [...track.querySelectorAll('video')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const paused = new Set();
   if('IntersectionObserver' in window){
     const io = new IntersectionObserver(es=>es.forEach(e=>{
       const v = e.target;
-      if(e.isIntersecting && e.intersectionRatio > .6 && !calm){ v.play().catch(()=>{}); }
+      if(e.isIntersecting && e.intersectionRatio > .6 && !calm && !paused.has(v)){ v.play().catch(()=>{}); }
       else v.pause();
     }), {threshold:[0, .6, 1]});
     vids.forEach(v=>io.observe(v));
   }
-  // При намалено движение — пуска се само с натискане
-  vids.forEach(v=>v.addEventListener('click', ()=>v.paused ? v.play().catch(()=>{}) : v.pause()));
-  const prev = document.querySelector('.reelBtn.prev'), next = document.querySelector('.reelBtn.next');
-  const step = ()=>track.querySelector('.clip').getBoundingClientRect().width + 18;
-  prev.addEventListener('click', ()=>track.scrollBy({left:-step(), behavior:'smooth'}));
-  next.addEventListener('click', ()=>track.scrollBy({left:step(), behavior:'smooth'}));
-  const upd = ()=>{ prev.disabled = track.scrollLeft < 5; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 5; };
-  track.addEventListener('scroll', upd, {passive:true}); addEventListener('resize', upd); upd();
+  vids.forEach(v=>v.addEventListener('click', ()=>{ if(v.paused){ paused.delete(v); v.play().catch(()=>{}); } else { paused.add(v); v.pause(); } }));
 })();
 </script>
 <script>
@@ -696,21 +919,11 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
 (function(){ try{ fetch("https://zqpomakbhmqhdeuefdfj.supabase.co/rest/v1/rpc/log_site_view", {method:"POST", headers:{"Content-Type":"application/json", "apikey":"sb_publishable_TMj8xYglcKFXlCdEx-r0kg_wCxeJ45x", "Authorization":"Bearer sb_publishable_TMj8xYglcKFXlCdEx-r0kg_wCxeJ45x"}, body:JSON.stringify({p_page:"home"}), keepalive:true}).catch(function(){}); }catch(e){} })();
 </script>
 <script>
-// Анимирано лого: А) хедърът се „чертае“ веднъж на сесия (не при prefers-reduced-motion / без WebM-прозрачност); Б) футърът „паркира“, когато се стигне до края
+// Анимирано лого във футъра: „паркира“, когато се стигне до края (логото горе вече се вижда веднага — без „чертане“)
 (function(){
-  var a = document.getElementById('brandA'), v = document.getElementById('logoDraw'), p = document.getElementById('logoPark');
-  var ok = v && v.canPlayType && v.canPlayType('video/webm; codecs="vp9"') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen = false; try { seen = sessionStorage.getItem('pb-logo-drawn') === '1'; } catch (e) {}
-  if (ok && !seen) {
-    try { sessionStorage.setItem('pb-logo-drawn', '1'); } catch (e) {}
-    a.classList.add('anim');
-    var done = function(){ a.classList.add('done'); };
-    v.addEventListener('ended', done); v.addEventListener('error', done);
-    setTimeout(done, 4500);
-    v.src = 'video/logo-chertane.webm';
-    v.play().catch(done);
-  }
-  if (ok && p && 'IntersectionObserver' in window) {
+  var p = document.getElementById('logoPark');
+  var ok = p && p.canPlayType && p.canPlayType('video/webm; codecs="vp9"') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (ok && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { p.classList.add('on'); p.src = 'video/logo-parkirane.webm'; p.play().catch(function(){}); io.disconnect(); } }); }, { threshold: 0.6 });
     io.observe(p);
   }
