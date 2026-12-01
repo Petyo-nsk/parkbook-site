@@ -103,7 +103,12 @@ function copyCode(btn){
   try{ navigator.clipboard.writeText(CODE).then(done, function(){ selectCode(); }); }catch(e){ selectCode(); }
 }
 function selectCode(){ var r = document.createRange(); r.selectNodeContents(document.getElementById('codeBig')); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
-if(CODE && isAndroid){
+// 02.12.2026: QR от визитка на партньор (?p=<партньор>&code=…) — на Android направо в Google Play; кодът е написан на визитката
+// (въвежда се в приложението: Премиум → Промокод). Броим сканирането като реклама: card_<партньор> + телефона
+// (ad:/via: → картата „🎬 Реклами и видеа“ в админ панела).
+if(CODE && P && !CAMP){ logView('ad:card_' + P); logView('via:card_' + P + ':' + (isAndroid ? 'android' : isIos ? 'ios' : 'pc')); }
+if(CODE && P && isAndroid) location.replace(PLAY);
+else if(CODE && isAndroid){
   document.getElementById('codeBox').hidden = true;
   document.getElementById('codeCard').hidden = false;
   document.getElementById('codeBig').textContent = CODE;
