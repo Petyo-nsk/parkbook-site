@@ -90,6 +90,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;'
 const d2 = iso => { if(!iso) return ''; const [y,m,d] = String(iso).slice(0,10).split('-'); return `${d}.${m}`; };
 const d3 = iso => { if(!iso) return ''; const [y,m,d] = String(iso).slice(0,10).split('-'); return `${d}.${m}.${y}`; };
 const eur = n => (Number(n) || 0).toLocaleString('bg-BG', {maximumFractionDigits: 2}) + ' €';
+// 07.12.2026: +359888123456 → 0888 123 456; ISO → „07.12 в 18:42“
+const bgPhone = p => { const s = String(p || ''); return s.startsWith('+359') && s.length === 13 ? '0' + s.slice(4, 7) + ' ' + s.slice(7, 10) + ' ' + s.slice(10) : s; };
+const dt = iso => { const x = new Date(iso); return isNaN(x) ? '' : d2(iso) + ' в ' + x.toLocaleTimeString('bg-BG', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Sofia'}); };
 const monthName = m => { const [y, mm] = m.split('-'); return `${MON[Number(mm) - 1]} ${y}`; };
 
 // Ключът: от адреса (#k=…) или запомнен на това устройство
@@ -230,7 +233,10 @@ function codesHtml(){
     const btns = PREVIEW ? '' : !c.partner_status && !c.locked ? `<div class="bt"><button class="ok" data-done="${c.code}">✓ Изпълнена</button><button class="no" data-no="${c.code}">✗ Не дойде</button></div>`
       : c.partner_status && !c.locked ? `<button class="edit" data-${c.partner_status === 'done' ? 'no' : 'done'}="${c.code}">Промени на „${c.partner_status === 'done' ? 'Не дойде' : 'Изпълнена'}“</button>`
       : !c.partner_status ? `<div class="sub">🔒 Периодът е затворен.</div>` : '';
-    return `<div class="it"><div class="t"><span class="code">${c.code}</span><span>${badge}</span></div><div class="sub">${d2(c.created_at)}${where ? ' · ' + where : ''}${wish}${prod}</div>${foot}${btns}</div>`;
+    // 07.12.2026: „🙋 Обадете ми се“ → име и телефон на клиента; „📞 Обади се сега“ → клиентът звъни (часът)
+    const who = c.client_phone ? `<div class="sub" style="color:#ffc845; font-weight:700;">🙋 Обадете се: ${c.client_name ? esc(c.client_name) + ' · ' : ''}<a href="tel:${esc(c.client_phone)}" style="color:#ffc845;">${esc(bgPhone(c.client_phone))}</a></div>`
+      : c.call_now_at ? `<div class="sub">📞 Клиентът ви звъня на ${dt(c.call_now_at)}</div>` : '';
+    return `<div class="it"><div class="t"><span class="code">${c.code}</span><span>${badge}</span></div><div class="sub">${d2(c.created_at)}${where ? ' · ' + where : ''}${wish}${prod}</div>${who}${foot}${btns}</div>`;
   }).join('');
 }
 
