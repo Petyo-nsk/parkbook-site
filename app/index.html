@@ -35,6 +35,7 @@
 .codeCard{margin:4px 0 14px;padding:16px;border:2px solid var(--neon);border-radius:16px;background:#15181d}
 .codeCard .lbl{color:var(--muted);font-size:14px}.codeCard .big{font-size:30px;font-weight:900;letter-spacing:3px;color:var(--neon);margin:4px 0 10px;user-select:all}
 button.copy{width:100%;padding:12px;border-radius:12px;border:1px solid var(--neon);background:transparent;color:var(--neon);font-weight:800;font-size:16px;cursor:pointer}
+.qrBox{margin:0 0 18px}.qrBox #qrImg svg{width:200px;height:200px;border-radius:14px}.qrTxt{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.4}
 ol.steps{text-align:left;color:var(--ink);margin:14px 0 0;padding-left:22px;line-height:1.5;font-size:15px}ol.steps li{margin:6px 0}ol.steps b{color:var(--neon)}
 </style>
 </head>
@@ -53,10 +54,15 @@ ol.steps{text-align:left;color:var(--ink);margin:14px 0 0;padding-left:22px;line
       <li>В полето <b>„Промокод“</b> постави кода и натисни <b>„Приложи“</b>.</li>
     </ol>
   </div>
+  <div class="qrBox" id="qrBox" hidden>
+    <div id="qrImg"></div>
+    <div class="qrTxt">📱 Насочи камерата на телефона си към кода — ще те отведе направо в магазина.</div>
+  </div>
   <a class="btn" id="play" href="#">Изтегли от Google Play</a>
   <a class="btn" id="ios" href="#">Изтегли от App Store</a>
   <p class="code" id="codeBox" hidden>Твоят промо код: <b id="codeTxt"></b><br><small id="codeHint"></small></p>
 </div>
+<script src="../partner/qrcode.min.js"></script>
 <script>
 var IOS_LIVE = true;    // true, щом Apple одобри приложението → iPhone отива направо в App Store
 var Q = new URLSearchParams(location.search), P = (Q.get('p') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 30);
@@ -107,17 +113,21 @@ function selectCode(){ var r = document.createRange(); r.selectNodeContents(docu
 // (въвежда се в приложението: Премиум → Промокод). Броим сканирането като реклама: card_<партньор> + телефона
 // (ad:/via: → картата „🎬 Реклами и видеа“ в админ панела).
 if(CODE && P && !CAMP){ logView('ad:card_' + P); logView('via:card_' + P + ':' + (isAndroid ? 'android' : isIos ? 'ios' : 'pc')); }
-if(CODE && P && isAndroid) location.replace(PLAY);
-else if(CODE && isAndroid){
-  document.getElementById('codeBox').hidden = true;
-  document.getElementById('codeCard').hidden = false;
-  document.getElementById('codeBig').textContent = CODE;
-  document.getElementById('ios').hidden = true;
-  document.getElementById('copyBtn').addEventListener('click', function(){ copyCode(this); });
-  document.getElementById('play').addEventListener('click', function(){ copyCode(document.getElementById('copyBtn')); });
-}
-else if(isAndroid) location.replace(PLAY);
+// 08.12.2026: Android (и с код) → направо в Google Play, без междинна страница: при нея само ~5 % от дошлите от реклама
+// ставаха потребители (iPhone, който отива направо, ~14 %). Кодът пътува в referrer-а (utm_content) — от 1.0.15 приложението го попълва само.
+// Старата карта „Копирай кода“ (codeCard) остава в HTML, но вече не се показва.
+if(isAndroid) location.replace(PLAY);
 else if(isIos && IOS_LIVE) location.replace(IOS);
+else {
+  // компютър: QR код към същия линк (със същия код и кампания) — сканира се с телефона
+  try{
+    var q = qrcode(0, 'M'); q.addData(location.href); q.make();
+    var n = q.getModuleCount(), m = 2, sz = n + m * 2, d = '';
+    for(var r = 0; r < n; r++) for(var c = 0; c < n; c++) if(q.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+    document.getElementById('qrImg').innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + sz + ' ' + sz + '" shape-rendering="crispEdges"><rect width="' + sz + '" height="' + sz + '" fill="#fff"/><path d="' + d + '" fill="#111"/></svg>';
+    document.getElementById('qrBox').hidden = false;
+  }catch(e){}
+}
 </script>
 </body>
 </html>
