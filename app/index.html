@@ -78,7 +78,7 @@ var SHIFT = { bio_ig: 18, bio_fb: 22, org_story: 22 };
 if(SHIFT[CAMP] != null){ var SD = new Date(Date.now() - SHIFT[CAMP] * 3600000); CAMP += '-' + ('0' + SD.getDate()).slice(-2) + ('0' + (SD.getMonth() + 1)).slice(-2); }
 var PLAY = 'https://play.google.com/store/apps/details?id=com.parkbook.moyatavtomobil&referrer='
   + encodeURIComponent(CAMP ? 'utm_source=' + (Q.get('utm_source') ? 'meta' : (V ? 'ugc' : 'meta')) + '&utm_medium=' + (Q.get('utm_source') || !V ? 'paid_social' : 'video') + '&utm_campaign=' + CAMP + (CODE ? '&utm_content=' + CODE : '')
-                           : (P ? 'utm_source=qr&utm_medium=card&utm_campaign=' + P : 'utm_source=site&utm_medium=app_page&utm_campaign=parkbook'));
+                           : (P ? 'utm_source=qr&utm_medium=card&utm_campaign=' + P + (CODE ? '&utm_content=' + CODE : '') : 'utm_source=site&utm_medium=app_page&utm_campaign=parkbook' + (CODE ? '&utm_content=' + CODE : '')));
 var IOS = CODE ? 'https://apps.apple.com/redeem?ctx=offercodes&id=6827665344&code=' + CODE
                : 'https://apps.apple.com/bg/app/id6827665344';
 if(CODE){
