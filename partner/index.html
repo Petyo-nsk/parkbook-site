@@ -100,7 +100,10 @@ let key = '';
 const fromHash = (location.hash.match(/k=(pp_[a-f0-9]{40})/) || [])[1];
 // 28.11.2026: #k=…&preview=1 — PARKBOOK гледа портала като партньора: нищо не се запомня и нищо не се променя
 const PREVIEW = /[#&]preview=1(&|$)/.test(location.hash);
-if(PREVIEW) key = fromHash || '';
+// 10.12.2026: #demo — демо портал за срещи и презентации: примерни данни само в браузъра, без ключ, без база, нищо не се записва
+const DEMO = /^#demo(&|$)/.test(location.hash);
+if(DEMO) key = 'demo';
+else if(PREVIEW) key = fromHash || '';
 else try{ if(fromHash){ localStorage.setItem(KEY_STORE, fromHash); } key = fromHash || localStorage.getItem(KEY_STORE) || ''; }catch(e){ key = fromHash || ''; }
 
 Object.keys(PRODUCTS_NEW).forEach(k=>{ if(!PRODUCTS[k]) PRODUCTS[k] = PRODUCTS_NEW[k]; });
@@ -174,6 +177,7 @@ function bindPromo(){
   });
 }
 async function api(body){
+  if(DEMO) return demoApi(body);
   if(PREVIEW && body.action !== 'me') return {error:'preview'};
   const r = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({k: key, ...body})});
   return r.json().catch(()=>({error:'network'}));
@@ -196,7 +200,7 @@ function render(){
   const prods = [...new Set(D.links.map(l=>PRODUCTS[l.product] || l.product))].join(', ');
   const cities = [...new Set(D.links.flatMap(l=>l.cities))].map(c=>CITY[c] || c).join(', ') || 'цялата страна';
   if(!codeMode && tab === 'codes') tab = 'report';
-  let html = PREVIEW ? `<div style="background:#3a3115; color:#e6c46a; border:1px dashed #e8a33d; border-radius:10px; padding:9px 12px; margin-bottom:10px; font-size:13px;">👁 <b>Преглед от PARKBOOK</b> — така вижда портала <b>${esc(D.partner.name)}</b>. Бутоните са изключени, нищо не се променя.</div>` : '';
+  let html = DEMO ? `<div style="background:#15303a; color:#8fd3e8; border:1px dashed #3da3c8; border-radius:10px; padding:9px 12px; margin-bottom:10px; font-size:13px;">🎬 <b>Демо портал</b> — примерни данни. Така ще изглежда порталът на Вашия сервиз: клиентите с код, отбелязване и отчет. Можете да натискате бутоните — нищо не се записва.</div>` : PREVIEW ? `<div style="background:#3a3115; color:#e6c46a; border:1px dashed #e8a33d; border-radius:10px; padding:9px 12px; margin-bottom:10px; font-size:13px;">👁 <b>Преглед от PARKBOOK</b> — така вижда портала <b>${esc(D.partner.name)}</b>. Бутоните са изключени, нищо не се променя.</div>` : '';
   html += `<div class="hd"><h1>${esc(D.partner.name)}</h1><div class="muted">${esc(prods)} · ${esc(cities)} · ${MON[new Date().getMonth()]}</div></div>`;
   html += codeMode
     ? `<div class="k"><div><b>${m.views}</b><span>видели офертата</span></div><div><b>${m.codes}</b><span>взели код</span></div><div><b style="color:var(--green)">${m.done}</b><span>изпълнени</span></div></div>`
@@ -315,7 +319,7 @@ const pushOk = 'serviceWorker' in navigator && 'PushManager' in window && 'Notif
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
 const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 let pushSub = null;
-if('serviceWorker' in navigator && !PREVIEW){
+if('serviceWorker' in navigator && !PREVIEW && !DEMO){
   navigator.serviceWorker.register('sw.js').then(async reg=>{
     if(pushOk){ pushSub = await reg.pushManager.getSubscription(); if(D) render(); }
   }).catch(()=>{});
@@ -396,6 +400,54 @@ function openSheet(code, status){
 }
 function closeSheet(){ document.getElementById('sheet').classList.remove('open'); document.getElementById('shade').classList.remove('on'); }
 document.getElementById('shade').onclick = closeSheet;
+
+// ---- 10.12.2026: демо данни (#demo) ----
+let DEMO_D = null;
+function demoData(){
+  const H = 3600000, DAY = 86400000, now = Date.now(), iso = ms => new Date(ms).toISOString(), day = ms => iso(ms).slice(0, 10);
+  const c = (code, product, ago, x) => Object.assign({ code, product, city: 'София', district: '', wanted_day: null, created_at: iso(now - ago), client_name: null, client_phone: null, call_now_at: null, partner_status: null, partner_amount: null, partner_reason: null, partner_done_on: null, locked: false }, x || {});
+  return {
+    partner: { name: 'Автосервиз „Пример“', slug: 'demo', contract_signed_on: null, mark_deadline: '3 работни дни' },
+    period: 'quarter',
+    promo: { code: 'PRIMER12', months: 12, clients: 14 },
+    push: { key: '', devices: 0 },
+    links: [
+      { product: 'service', mode: 'code', cities: ['sofia'], discount: '−10 % на труда', commission_eur: 0, commission_pct: 5, report_period: 'quarter', active: true },
+      { product: 'diagshop', mode: 'code', cities: ['sofia'], discount: '−10 % на диагностиката', commission_eur: 0, commission_pct: 5, report_period: 'quarter', active: true },
+      { product: 'tirechange', mode: 'code', cities: ['sofia'], discount: '−10 % на смяната', commission_eur: 0, commission_pct: 5, report_period: 'quarter', active: true },
+    ],
+    codes: [
+      c('MA-7KQ2D', 'diagshop', 2 * H, { district: 'Люлин', client_name: 'Георги', client_phone: '0888000101' }),
+      c('MA-3HX9P', 'service', 5 * H, { district: 'Младост', call_now_at: iso(now - 5 * H + 3 * 60000) }),
+      c('MA-N4T6R', 'tirechange', DAY + 3 * H, { district: 'Надежда', wanted_day: day(now + DAY) }),
+      c('MA-8WZ5C', 'service', 3 * DAY, { district: 'Лозенец', partner_status: 'done', partner_amount: 180, partner_done_on: day(now - 2 * DAY) }),
+      c('MA-Q2M7L', 'diagshop', 5 * DAY, { district: 'Овча купел', partner_status: 'done', partner_amount: 40, partner_done_on: day(now - 5 * DAY) }),
+      c('MA-5FJ3V', 'tirechange', 8 * DAY, { district: 'Дружба', partner_status: 'done', partner_amount: 60, partner_done_on: day(now - 7 * DAY) }),
+      c('MA-R9B4K', 'service', 10 * DAY, { district: 'Красно село', partner_status: 'no', partner_reason: 'other_day' }),
+      c('MA-D6P8S', 'diagshop', 35 * DAY, { district: 'Студентски град', partner_status: 'done', partner_amount: 45, partner_done_on: day(now - 34 * DAY) }),
+      c('MA-T3K7N', 'service', 40 * DAY, { district: 'Банишора', partner_status: 'done', partner_amount: 220, partner_done_on: day(now - 38 * DAY) }),
+    ],
+  };
+}
+function demoApi(body){
+  if(!DEMO_D) DEMO_D = demoData();
+  if(body.action === 'mark'){
+    const c = DEMO_D.codes.find(x=>x.code === body.code);
+    if(!c) return {error: 'unknown_code'};
+    const amount = body.status === 'done' && body.amount !== undefined && body.amount !== '' ? Number(String(body.amount).replace(',', '.')) : null;
+    if(amount !== null && (!isFinite(amount) || amount < 0)) return {error: 'invalid_amount'};
+    Object.assign(c, { partner_status: body.status, partner_amount: amount, partner_reason: body.status === 'no' ? body.reason : null, partner_done_on: body.status === 'done' ? (body.done_on || new Date().toISOString().slice(0, 10)) : null });
+    return {ok: true};
+  }
+  if(body.action !== 'me') return {error: 'demo'};
+  const months = {}, M = m => months[m] ||= { month: m, views: 0, codes: 0, done: 0, no: 0, open: 0, clicks: 0, leads: 0, sales: 0, due: 0, reported_sales: null, reported_due: null };
+  for(const c of DEMO_D.codes){
+    const x = M(c.created_at.slice(0, 7)); x.codes++; x.views += 9;
+    if(c.partner_status === 'done'){ x.done++; x.due = Math.round((x.due + (Number(c.partner_amount) || 0) * 0.05) * 100) / 100; }
+    else if(c.partner_status === 'no') x.no++; else x.open++;
+  }
+  return JSON.parse(JSON.stringify(Object.assign({}, DEMO_D, { months: Object.values(months).sort((a, b)=>b.month.localeCompare(a.month)) })));
+}
 
 load();
 </script>
