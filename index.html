@@ -342,6 +342,11 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
 @keyframes shk{25%{transform:rotate(-2.5deg)} 75%{transform:rotate(2.5deg)}}
 @keyframes drip{0%{transform:translateY(-2px); opacity:0} 25%{opacity:1} 100%{transform:translateY(5px); opacity:0}}
 @keyframes drive{0%,8%{transform:translateX(calc(12cqw - 55px))} 28%,38%{transform:translateX(calc(38cqw - 55px))} 58%,68%{transform:translateX(calc(63cqw - 55px))} 88%,100%{transform:translateX(calc(88cqw - 55px))}}
+/* Телефон: същото пътуване, но отгоре надолу (спирките са в средата на 4-те реда) */
+/* Телефон: картичката светва, но цветната ивица вляво (зелено/жълто/оранжево/червено) остава */
+@keyframes litM{0%,100%{border-top-color:var(--line); border-right-color:var(--line); border-bottom-color:var(--line); transform:none} 25%,75%{border-top-color:var(--neon); border-right-color:var(--neon); border-bottom-color:var(--neon); transform:translateX(4px)}}
+@keyframes litEndM{from{border-top-color:var(--line); border-right-color:var(--line); border-bottom-color:var(--line)} to{border-top-color:var(--neon); border-right-color:var(--neon); border-bottom-color:var(--neon); transform:translateX(4px)}}
+@keyframes driveV{0%,8%{top:calc(12.5% - 34px)} 28%,38%{top:calc(37.5% - 34px)} 58%,68%{top:calc(62.5% - 34px)} 88%,100%{top:calc(87.5% - 34px)}}
 @keyframes lit{0%,100%{border-color:var(--line); transform:none} 25%,75%{border-color:var(--neon); transform:translateY(-4px)}}
 @keyframes litEnd{from{border-color:var(--line)} to{border-color:var(--neon); transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){
@@ -360,9 +365,16 @@ footer{border-top:1px solid var(--line); padding:40px 0 50px; color:var(--muted)
   .c1{left:0; top:70px} .c2{right:0; top:230px} .c3{left:0; top:380px}
   .mascotBox{width:120px; right:0; bottom:-6px}
   .sectionHead{gap:16px; margin-bottom:40px}
-  .track{height:auto; display:grid; gap:12px}
-  .lane, .roadCar, .stop .pin, .stop .num{display:none}
+  /* 16.12.2026 (Петьо): и на телефона колата кара по пътя — пътят е вертикален, колата слиза покрай картичките 30 → 15 → 7 → 1 */
+  .track{height:auto; display:grid; grid-auto-rows:1fr; gap:14px; padding-left:92px}
+  .lane{left:10px; right:auto; top:0; bottom:0; width:60px; height:auto; background:linear-gradient(180deg, rgba(92,194,127,.16), rgba(246,198,74,.16) 55%, rgba(255,91,79,.22))}
+  .lane::after{left:29px; right:auto; top:24px; bottom:24px; border-top:0; border-left:2px dashed rgba(255,255,255,.18)}
+  .roadCar{width:72px; left:4px; top:calc(12.5% - 34px); transform:none}
+  .track.go .roadCar{animation-name:driveV}
+  .track.go .s1 .card, .track.go .s2 .card, .track.go .s3 .card{animation-name:litM} .track.go .s4 .card{animation-name:litEndM}
+  .stop .pin, .stop .num{display:none}
   .stop{position:static; transform:none; width:auto}
+  .stop .card{height:100%; display:flex; flex-direction:column; justify-content:center}
   .stop .card{border-left:4px solid var(--line)}
   .s1 .card{border-left-color:var(--green)} .s2 .card{border-left-color:var(--yellow)} .s3 .card{border-left-color:var(--orange)} .s4 .card{border-left-color:var(--red)}
   .vrow{grid-template-columns:repeat(3,76%); overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px}
